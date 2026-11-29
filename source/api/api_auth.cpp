@@ -651,9 +651,18 @@ static int password_login(void) {
     else if (status == 400) why = TR("Bad request - check your credentials.");
     else if (status ==  -1) why = TR("Could not reach the server.");
     else                    why = TR("The server returned an unexpected error.");
-    char line[96], snippet[64];
+    // An https:// address that cannot be reached is nearly always the TLS
+    // handshake: the firmware speaks only TLS 1.0 with RSA key exchange, which
+    // most reverse proxies refuse, and video never streams over https anyway
+    // (net/https_client.h).  Say so, rather than "could not reach".
+    const bool tls = status == -1 && strncmp(g_server, "https://", 8) == 0;
+    if (tls) why = TR("No secure connection to the server.");
+    char line[96], snippet[160];
     snprintf(line, sizeof(line), "%s  (status %d)", why, status);
-    snprintf(snippet, sizeof(snippet), "%.60s", responseBuffer);
+    if (tls) snprintf(snippet, sizeof(snippet), "%s",
+                      TR("The PS3's TLS is too old for most HTTPS servers, and video needs http://."));
+    else     snprintf(snippet, sizeof(snippet), "%.60s", responseBuffer);
+    const char *advice = tls ? TR("Use the server's http:// address, such as http://192.168.1.2:8096") : "";
 
     // Drawn every frame while it waits (see jellyfin_session_expired).
     init_btns();
@@ -666,6 +675,7 @@ static int password_login(void) {
         drawTTF(40, 96, TR("Couldn't sign in"), 22, XMB_TEXT, true);
         drawTTF(40, 136, line, 16, XMB_TEXT_DIM);
         if (snippet[0]) drawTTF(40, 164, snippet, 13, XMB_TEXT_FAINT);
+        if (advice[0])  drawTTF(40, 184, advice, 13, XMB_TEXT_FAINT);
         static const Hint h[] = {{'X',TRN("Try again")}};
         draw_hints_bar(h, 1);
         flip();

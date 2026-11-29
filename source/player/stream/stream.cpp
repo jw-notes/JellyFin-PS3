@@ -407,6 +407,8 @@ int stream_open(const char *url) {
         // The API works over TLS; the video socket path does not (see
         // net/https_client.h).  Say so instead of connecting in plaintext.
         plog("stream: https:// servers cannot be streamed -- use http:// for playback");
+        clear_err();
+        set_err(TRN("Video can't play over https:// - use the http:// address"));
         return -1;
     }
     if (strncmp(p, "http://", 7) == 0) p += 7;

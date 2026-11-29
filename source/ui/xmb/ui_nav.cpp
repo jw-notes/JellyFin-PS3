@@ -386,16 +386,30 @@ static bool xmb_input_settings(void) {
     return false;
 }
 
+// A tab that browses a series in place: a TV library, or a mixed / untyped one
+// ("Anime", "Cartoons").  Several of these can exist, so the first one of kind
+// TV is only the last resort.
+static bool tab_holds_series(int tab) {
+    if (tab < XMB_TAB_LIB0 || tab >= XMB_TAB_COUNT) return false;
+    if (!g_tabs[tab].enabled || !g_tabs[tab].library_id[0]) return false;
+    const XMBTabKind k = g_tabs[tab].kind;
+    return k == TABKIND_TV || k == TABKIND_GENERIC;
+}
+
 // See ui_internal.h.  The one place that opens a Series.
 bool xmb_open_series(const XMBItem *it) {
     if (!it) return false;
-    int tvt = xmb_tab_of_kind(TABKIND_TV);
-    if (tvt < 0) return false;          // no TV tab on this server/profile
+    int tvt = tab_holds_series(g_active_tab) ? g_active_tab : -1;
+    if (tvt < 0) {
+        tvt = xmb_fetch_library_tab_of(it->id);
+        if (!tab_holds_series(tvt)) tvt = xmb_tab_of_kind(TABKIND_TV);
+    }
+    if (tvt < 0) return false;          // no library on this server/profile holds it
     g_active_tab = tvt;
     strncpy(g_tv_series_id,   it->id,   sizeof(g_tv_series_id) - 1);
     strncpy(g_tv_series_name, it->name, sizeof(g_tv_series_name) - 1);
-    g_tv_series_id[sizeof(g_tv_series_id) - 1]     = ' ';
-    g_tv_series_name[sizeof(g_tv_series_name) - 1] = ' ';
+    g_tv_series_id[sizeof(g_tv_series_id) - 1]     = '\0';
+    g_tv_series_name[sizeof(g_tv_series_name) - 1] = '\0';
     g_tv_sub_start = 0; g_tv_sub_total = 0;
     g_tv_sub_count = xmb_fetch_seasons(g_tv_series_id, g_tv_sub_items,
                                        XMB_ITEMS_MAX, 0, &g_tv_sub_total);

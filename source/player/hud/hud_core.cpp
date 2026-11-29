@@ -146,7 +146,11 @@ void hud_open_menu(const char *title, const char *const *items,
                    int n_items, int current) {
     if (n_items > MENU_MAX) n_items = MENU_MAX;
     snprintf(g_hud.menu_title, sizeof(g_hud.menu_title), "%s", title ? title : "");
-    for (int i = 0; i < n_items; i++) { g_hud.menu_items[i] = items[i]; g_hud.menu_values[i] = NULL; }
+    for (int i = 0; i < n_items; i++) {
+        g_hud.menu_items[i]  = items[i];
+        g_hud.menu_values[i] = NULL;
+        g_hud.menu_adjust[i] = false;
+    }
     g_hud.menu_n   = n_items;
     // No current entry (-1): no dot, and the cursor starts at the top.
     g_hud.menu_cur = (current >= 0 && current < n_items) ? current : -1;
@@ -171,6 +175,13 @@ void hud_set_menu_cursor(int row) {
     if (row >= 0 && row < g_hud.menu_n) g_hud.menu_sel = row;
     g_hud.menu_epoch++;
 }
+
+void hud_set_menu_adjust(int row) {
+    if (row >= 0 && row < g_hud.menu_n) g_hud.menu_adjust[row] = true;
+    g_hud.menu_epoch++;
+}
+
+int hud_menu_step(void) { return g_hud.menu_step; }
 
 bool hud_menu_open(void) { return g_hud.menu_visible; }
 
@@ -337,10 +348,19 @@ HudAction hud_handle_input(bool l2_pressed, bool r2_pressed, bool paused) {
     // Audio and Subtitles lists -- before this, Triangle only ever showed the
     // audio and the subtitles hid behind the CC chip (issue #2).
     if (g_hud.menu_visible) {
+        int step = 0;
         if (BTN_PRESSED(up)) {
             if (g_hud.menu_sel > 0) g_hud.menu_sel--;
         } else if (BTN_PRESSED(down)) {
             if (g_hud.menu_sel < g_hud.menu_n - 1) g_hud.menu_sel++;
+        } else if (g_hud.menu_sel >= 0 && g_hud.menu_sel < g_hud.menu_n &&
+                   g_hud.menu_adjust[g_hud.menu_sel] &&
+                   (step = BTN_REPEAT(left) ? -1 : BTN_REPEAT(right) ? +1 : 0) != 0) {
+            // An adjustable value: the menu stays open while it is stepped.
+            // (BTN_REPEAT keeps the hold's timing, so each is asked once.)
+            g_hud.menu_choice = g_hud.menu_sel;
+            g_hud.menu_step   = step;
+            return HUD_ACTION_MENU_STEP;
         } else if (g_hud.menu_switch &&
                    (BTN_PRESSED(triangle) || BTN_PRESSED(left) || BTN_PRESSED(right))) {
             return HUD_ACTION_MENU_SWITCH;

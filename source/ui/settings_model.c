@@ -63,6 +63,12 @@ static const setting_row k_rows[] = {
     { SET_SUB_COLOUR, SEC_SUBTITLES, TRN("Subtitle Colour"),
       TRN("The colour subtitles are drawn in.\n"
       "White is the broadcast default; the others are softer.")},
+    { SET_SUB_SIZE,  SEC_SUBTITLES, TRN("Subtitle Size"),
+      TRN("How big text subtitles are drawn.\n"
+      "Disc (PGS) subtitles keep the size they were made at.")},
+    { SET_SUB_POS,   SEC_SUBTITLES, TRN("Subtitle Position"),
+      TRN("How far up the screen text subtitles sit.\n"
+      "Raise them if your TV crops the bottom of the picture.")},
     // ---- Downloads
     { SET_DL_LOCATION, SEC_DOWNLOADS, TRN("Download Location"),
       TRN("Where new downloads are saved: this HDD, or an NTFS/FAT32 USB drive.\n"

@@ -19,6 +19,7 @@
 #include "audio.h"           // audio_get_clock_us
 #include "autoskip.h"        // Skip Intros / Skip Credits
 #include "statsovl.h"        // Playback Statistics
+#include "subtune.h"         // subtitle delay, size and position
 #include "../../build_config.h"   // ENABLE_PLAYER_STATS (relative: source/ is not on the -I path)
 
 // ---- Remembered track preference (see player_internal.h) ------------------
@@ -112,8 +113,8 @@ static void open_subs_menu(PlayerState *ps) {
 // it is set to now.  A row that opens something (Chapters, Audio / Subtitles,
 // Picture) hands over to it; a setting (Statistics, the skips) changes in place
 // and the menu stays open on it; Next / Previous end this playback.
-enum { OPT_CHAPTERS, OPT_TRACKS, OPT_PICTURE, OPT_STATS, OPT_NEXT, OPT_PREV,
-       OPT_SKIP_INTRO, OPT_SKIP_CREDITS, OPT_MAX };
+enum { OPT_CHAPTERS, OPT_TRACKS, OPT_SUB_DELAY, OPT_SUB_SIZE, OPT_SUB_POS, OPT_PICTURE,
+       OPT_STATS, OPT_NEXT, OPT_PREV, OPT_SKIP_INTRO, OPT_SKIP_CREDITS, OPT_MAX };
 static int         s_opt_kind[OPT_MAX];
 static const char *s_opt_items[OPT_MAX];
 static const char *s_opt_vals[OPT_MAX];
@@ -161,6 +162,18 @@ void player_open_options(PlayerState *ps, int row) {
         s_opt_kind[n] = OPT_TRACKS; s_opt_items[n] = TR("Audio / Subtitles");
         opt_tracks_value(ps, s_opt_valbuf[n], sizeof s_opt_valbuf[n]); n++;
     }
+    // Subtitles drawn here (not burned in by the server): their delay, and for
+    // text their size and place, changed with Left / Right while they show.
+    if (subs_active()) {
+        s_opt_kind[n] = OPT_SUB_DELAY; s_opt_items[n] = TR("Subtitle Delay");
+        subtune_delay_text(subtune_delay_ms(), s_opt_valbuf[n], sizeof s_opt_valbuf[n]); n++;
+        if (!subs_is_pgs()) {
+            s_opt_kind[n] = OPT_SUB_SIZE; s_opt_items[n] = TR("Subtitle Size");
+            snprintf(s_opt_valbuf[n], sizeof s_opt_valbuf[n], "%s", tr(subtune_size_label())); n++;
+            s_opt_kind[n] = OPT_SUB_POS; s_opt_items[n] = TR("Subtitle Position");
+            snprintf(s_opt_valbuf[n], sizeof s_opt_valbuf[n], "%s", tr(subtune_pos_label())); n++;
+        }
+    }
     {
         const int a = picture_get().aspect;
         s_opt_kind[n] = OPT_PICTURE; s_opt_items[n] = TR("Picture");
@@ -192,7 +205,27 @@ void player_open_options(PlayerState *ps, int row) {
     ps->menu_kind = PLAYER_MENU_OPTIONS;
     hud_open_menu(TR("Options"), s_opt_items, n, -1);
     hud_set_menu_values(s_opt_vals);
+    for (int i = 0; i < n; i++)
+        if (s_opt_kind[i] == OPT_SUB_DELAY || s_opt_kind[i] == OPT_SUB_SIZE || s_opt_kind[i] == OPT_SUB_POS)
+            hud_set_menu_adjust(i);
     hud_set_menu_cursor(row);
+}
+
+// Left / Right on an adjustable Options row.  The menu stays open on it.
+static void options_step(PlayerState *ps, int sel, int dir) {
+    if (sel < 0 || sel >= s_opt_n) return;
+    switch (s_opt_kind[sel]) {
+    case OPT_SUB_DELAY: subtune_delay_nudge(dir); break;
+    case OPT_SUB_SIZE:  subtune_size_step(dir);   break;
+    case OPT_SUB_POS:   subtune_pos_step(dir);    break;
+    default: return;
+    }
+    if (s_opt_kind[sel] == OPT_SUB_DELAY) {
+        char b[64];
+        snprintf(b, sizeof b, "subs: delay %d ms", subtune_delay_ms());
+        plog(b);
+    }
+    player_open_options(ps, sel);
 }
 
 // X on an Options row.  Returns the action still to perform.
@@ -210,6 +243,9 @@ static HudAction options_select(PlayerState *ps, int sel) {
 #endif
     case OPT_SKIP_INTRO:   skip_intro_step(+1);   break;
     case OPT_SKIP_CREDITS: skip_credits_step(+1); break;
+    case OPT_SUB_DELAY:    subtune_delay_set(0);  break;             // X: back in step with the file
+    case OPT_SUB_SIZE:     subtune_size_step(+1); break;
+    case OPT_SUB_POS:      subtune_pos_step(+1);  break;
     default: return HUD_ACTION_NONE;
     }
     player_open_options(ps, sel);          // a setting: stay, on the same row
@@ -217,6 +253,10 @@ static HudAction options_select(PlayerState *ps, int sel) {
 }
 
 HudAction player_handle_menu_action(PlayerState *ps, HudAction act) {
+    if (act == HUD_ACTION_MENU_STEP) {
+        if (ps->menu_kind == PLAYER_MENU_OPTIONS) options_step(ps, hud_menu_choice(), hud_menu_step());
+        return HUD_ACTION_NONE;
+    }
     if (act == HUD_ACTION_MENU_SWITCH) {
         act = HUD_ACTION_NONE;
         if (ps->menu_kind == PLAYER_MENU_AUDIO && has_subs_menu(ps))       open_subs_menu(ps);

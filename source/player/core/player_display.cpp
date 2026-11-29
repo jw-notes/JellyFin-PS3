@@ -17,6 +17,7 @@
 #include "ui_visuals.h" // ttf_text_width
 #include "subtitles.h"
 #include "sub_overlay.h"
+#include "subtune.h"     // the subtitle delay
 #include "display_diag.h"
 #include "vblend.h"
 #include <string.h>
@@ -436,10 +437,13 @@ one_to_one_done: ;
     // screen still belong to the frame actually being displayed.  Like the
     // HUD they are a GPU quad after the video draw (sub_overlay.h), never CPU
     // writes into the framebuffer the video is still being drawn into.
-    if (subs_active() && ps->frame_count > 0) {
-        const u64 now_ms = (ps->play_base_us + audio_get_clock_us()) / 1000ULL;
-        if (subs_is_pgs()) sub_overlay_pgs(subs_pgs_at(now_ms), subs_pgs_generation());
-        else               sub_overlay_text(subs_text_at(now_ms));
+    // The delay set in Options moves the file's lines against the picture.
+    u64 cue_ms = 0;
+    if (subs_active() && ps->frame_count > 0 &&
+        subtune_cue_time((ps->play_base_us + audio_get_clock_us()) / 1000ULL,
+                         subtune_delay_ms(), &cue_ms)) {
+        if (subs_is_pgs()) sub_overlay_pgs(subs_pgs_at(cue_ms), subs_pgs_generation());
+        else               sub_overlay_text(subs_text_at(cue_ms));
     } else {
         sub_overlay_none();
     }

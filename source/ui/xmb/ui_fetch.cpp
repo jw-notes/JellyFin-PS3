@@ -472,6 +472,25 @@ int xmb_fetch_seasons(const char *series_id, XMBItem *arr, int max,
     return n;
 }
 
+// Jellyfin lists an item's ancestors up to the library's CollectionFolder,
+// whose Id is the library id the tab was built from (/Users/{id}/Views).
+int xmb_fetch_library_tab_of(const char *item_id) {
+    if (!item_id || !item_id[0]) return -1;
+    char url[512];
+    snprintf(url, sizeof(url), "%s/Items/%s/Ancestors?userId=%s",
+             g_server, item_id, g_userid);
+    int status = http_request(0, url, NULL, g_token, responseBuffer, RESPONSE_SIZE);
+    if (status != 200) return -1;
+    for (int t = XMB_TAB_LIB0; t < XMB_TAB_COUNT; t++) {
+        const XMBTab *tb = &g_tabs[t];
+        if (!tb->enabled || !tb->library_id[0]) continue;
+        char key[80];
+        snprintf(key, sizeof(key), "\"Id\":\"%s\"", tb->library_id);
+        if (strstr(responseBuffer, key)) return t;
+    }
+    return -1;
+}
+
 int xmb_fetch_episodes(const char *series_id, const char *season_id,
                        XMBItem *arr, int max,
                        int start_index, int *out_total) {

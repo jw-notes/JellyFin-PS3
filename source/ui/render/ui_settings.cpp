@@ -31,6 +31,7 @@
 #include "ui_wave_audio.h"  // Wave Intensity
 #include "subfont.h"
 #include "subcolor.h"
+#include "subtune.h"
 #include "dl_manager.h"     // Downloads / Offline Library rows
 #include "dl_service.h"     // Download Location
 #include "i18n_store.h"     // Language
@@ -106,6 +107,8 @@ static void v_dialogue(char *b, int c, bool *l) {
 }
 static void v_subfont(char *b, int c, bool *l)  { val_text(b, c, l, subfont_label(), subfont_get() != 0); }
 static void v_subcolor(char *b, int c, bool *l) { val_text(b, c, l, tr(subcolor_label()), subcolor_get() != 0); }
+static void v_subsize(char *b, int c, bool *l)  { val_text(b, c, l, tr(subtune_size_label()), subtune_size() != SUBSIZE_DEFAULT); }
+static void v_subpos(char *b, int c, bool *l)   { val_text(b, c, l, tr(subtune_pos_label()), subtune_pos() != SUBPOS_DEFAULT); }
 // Always lit: the accent IS what the row changes, so its colour previews it.
 static void v_theme(char *b, int c, bool *l)    { val_text(b, c, l, theme_current_name(), true); }
 static void v_wave(char *b, int c, bool *l)     { val_text(b, c, l, tr(wave_audio_level_label()), wave_audio_level() != 0); }
@@ -256,6 +259,8 @@ static void s_audio(int d)     { surround_step(d); }
 static void s_dialogue(int d)  { if (!audio_passthrough_wanted()) centermix_step(d); }
 static void s_subfont(int d)   { subfont_step(d); }
 static void s_subcolor(int d)  { subcolor_step(d); }
+static void s_subsize(int d)   { subtune_size_step(d); }
+static void s_subpos(int d)    { subtune_pos_step(d); }
 static void s_theme(int d)     { theme_step(d); }
 static void s_wave(int d)      { wave_audio_step(d); }
 static void s_language(int d)  { i18n_step_pref(d); }
@@ -282,6 +287,8 @@ static const UiRow k_ui[] = {
     TOGGLE(SET_MENU_SOUNDS, ICON_VOLUME,      v_sounds,    t_sounds),
     VALUE (SET_SUB_FONT,    ICON_TV,          v_subfont,   s_subfont),
     VALUE (SET_SUB_COLOUR,  ICON_TV,          v_subcolor,  s_subcolor),
+    VALUE (SET_SUB_SIZE,    ICON_TV,          v_subsize,   s_subsize),
+    VALUE (SET_SUB_POS,     ICON_TV,          v_subpos,    s_subpos),
     VALUE (SET_LANGUAGE,    ICON_TV,          v_language,  s_language),
     VALUE (SET_LAYOUT,      ICON_DESKTOP,     v_layout,    s_layout),
     VALUE (SET_THEME,       ICON_PHOTO,       v_theme,     s_theme),

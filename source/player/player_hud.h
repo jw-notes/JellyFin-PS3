@@ -18,6 +18,8 @@ typedef enum {
     HUD_ACTION_PREV_ITEM,     // L1: the previous one
     HUD_ACTION_MENU_SWITCH,   // Triangle / Left / Right in a menu that has a
                               // switch (hud_set_menu_switch): Audio <-> Subtitles
+    HUD_ACTION_MENU_STEP,     // Left / Right on an adjustable row (hud_set_menu_adjust):
+                              // hud_menu_choice() is the row, hud_menu_step() the way
 } HudAction;
 
 // A skippable segment is on screen.  While it is and the bar is hidden, X
@@ -116,6 +118,12 @@ void      hud_set_menu_switch(const char *label);
 void      hud_set_menu_values(const char *const *values);
 // After hud_open_menu: put the cursor on `row` without moving the accent dot.
 void      hud_set_menu_cursor(int row);
+// After hud_open_menu: `row` is a value Left and Right step (held, they
+// repeat), returning HUD_ACTION_MENU_STEP with the menu left open.  Takes
+// Left / Right from a menu switch on that row.  hud_open_menu clears it.
+void      hud_set_menu_adjust(int row);
+// -1 or +1: the way the last HUD_ACTION_MENU_STEP went.
+int       hud_menu_step(void);
 bool      hud_menu_open(void);
 void      hud_close_menu(void);
 

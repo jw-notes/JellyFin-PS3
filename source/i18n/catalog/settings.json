@@ -129,5 +129,16 @@
   "The order of your libraries under My Media in the Classic layout.\n{X} to put them in your own order.": {"ja": "クラシックレイアウトの「マイメディア」でのライブラリの並び順です。\n{X}で好きな順番に並べ替えます。", "pt-BR": "A ordem das suas bibliotecas em Minha mídia no layout Clássico.\n{X} para colocá-las na sua ordem.", "de": "Die Reihenfolge deiner Mediatheken unter Meine Medien im klassischen Layout.\n{X}, um sie selbst zu ordnen.", "fr": "L'ordre de vos bibliothèques dans Mes médias, avec la disposition Classique.\n{X} pour les ranger à votre façon.", "es": "El orden de tus bibliotecas en Mis medios con el diseño Clásico.\n{X} para ponerlas en tu orden."},
   "Films only": {"ja": "映画のみ", "pt-BR": "Só filmes", "de": "Nur Filme", "fr": "Films seulement", "es": "Solo películas"},
   "Account & Server": {"ja": "アカウントとサーバー", "pt-BR": "Conta e servidor", "de": "Konto und Server", "fr": "Compte et serveur", "es": "Cuenta y servidor"},
-  "Tabs": {"ja": "タブ", "pt-BR": "Abas", "de": "Tabs", "fr": "Onglets", "es": "Pestañas"}
+  "Tabs": {"ja": "タブ", "pt-BR": "Abas", "de": "Tabs", "fr": "Onglets", "es": "Pestañas"},
+  "Subtitle Size": {"ja": "字幕のサイズ", "pt-BR": "Tamanho das legendas", "de": "Untertitel-Größe", "fr": "Taille des sous-titres", "es": "Tamaño de subtítulos"},
+  "Subtitle Position": {"ja": "字幕の位置", "pt-BR": "Posição das legendas", "de": "Untertitel-Position", "fr": "Position des sous-titres", "es": "Posición de subtítulos"},
+  "How big text subtitles are drawn.\nDisc (PGS) subtitles keep the size they were made at.": {"ja": "テキスト字幕を表示する大きさです。\nディスク（PGS）字幕は元の大きさのままです。", "pt-BR": "O tamanho em que as legendas de texto são exibidas.\nLegendas de disco (PGS) mantêm o tamanho original.", "de": "Wie groß Text-Untertitel angezeigt werden.\nDisc-Untertitel (PGS) behalten ihre Originalgröße.", "fr": "La taille d'affichage des sous-titres texte.\nLes sous-titres de disque (PGS) gardent leur taille d'origine.", "es": "El tamaño con que se muestran los subtítulos de texto.\nLos subtítulos de disco (PGS) mantienen su tamaño original."},
+  "How far up the screen text subtitles sit.\nRaise them if your TV crops the bottom of the picture.": {"ja": "テキスト字幕を表示する画面上の高さです。\nテレビで画面の下が切れる場合は上げてください。", "pt-BR": "A altura da tela em que ficam as legendas de texto.\nSuba-as se a sua TV corta a parte de baixo da imagem.", "de": "Wie weit oben Text-Untertitel stehen.\nHöher stellen, wenn der Fernseher den unteren Bildrand abschneidet.", "fr": "La hauteur à laquelle s'affichent les sous-titres texte.\nRemontez-les si votre téléviseur coupe le bas de l'image.", "es": "A qué altura de la pantalla aparecen los subtítulos de texto.\nSúbelos si tu televisor recorta la parte inferior de la imagen."},
+  "Small": {"ja": "小", "pt-BR": "Pequeno", "de": "Klein", "fr": "Petit", "es": "Pequeño"},
+  "Large": {"ja": "大", "pt-BR": "Grande", "de": "Groß", "fr": "Grand", "es": "Grande"},
+  "Extra Large": {"ja": "特大", "pt-BR": "Muito grande", "de": "Sehr groß", "fr": "Très grand", "es": "Muy grande"},
+  "Lower": {"ja": "低め", "pt-BR": "Mais baixo", "de": "Tiefer", "fr": "Plus bas", "es": "Más abajo"},
+  "Raised": {"ja": "やや高め", "pt-BR": "Um pouco acima", "de": "Etwas höher", "fr": "Un peu plus haut", "es": "Un poco más arriba"},
+  "Higher": {"ja": "高め", "pt-BR": "Mais alto", "de": "Höher", "fr": "Plus haut", "es": "Más arriba"},
+  "Highest": {"ja": "最も高く", "pt-BR": "O mais alto", "de": "Ganz oben", "fr": "Tout en haut", "es": "Lo más arriba"}
 }

@@ -40,6 +40,7 @@
 #include "net_selftest.h"
 #include "subfont.h"
 #include "subcolor.h"
+#include "subtune.h"
 #include "statsovl.h"
 #include "menusnow.h"
 #include "autoskip.h"
@@ -175,6 +176,7 @@ int main(int argc, const char *argv[]) {
     centermix_load();      // restore the dialogue / centre-channel mode
     subfont_load();        // restore the subtitle typeface
     subcolor_load();       // restore the subtitle colour
+    subtune_load();        // restore the subtitle size and position
     menusnow_load();       // restore the Menu Particles toggle
     autoskip_load();       // restore the Auto Skip toggle
     statsovl_load();       // restore the player stats overlay toggle

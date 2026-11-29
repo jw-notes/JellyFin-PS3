@@ -10,6 +10,25 @@ public: it froze on the Home screen on real hardware, ran out of memory at
 1080p, and had sign-in and update-check bugs (see 3.3.0 below). vortigauntlet's own release notes for 3.2.3
 and earlier are kept at the end, as he wrote them.
 
+## 3.6.3
+
+- **Fixed: backing out of a show went to the wrong library**
+  ([#9](https://github.com/jw-notes/JellyFin-PS3/issues/9)). With more than one TV library (Anime,
+  Cartoons, TV Shows), every series opened inside the first one, so `O` after watching an episode
+  landed there. A series now opens in the library it belongs to, from a library, Home, Search or a
+  details page.
+- **Subtitle size, position and delay**
+  ([#10](https://github.com/jw-notes/JellyFin-PS3/issues/10)). Settings → Subtitles has **Subtitle
+  Size** (Small to Extra Large) and **Subtitle Position** (Lower to Highest) for text subtitles.
+  While subtitles are on, **Options** (`Start`) has **Subtitle Delay**: `Left` / `Right` moves them
+  0.1 s earlier or later (hold to repeat), `X` puts them back in step. The delay lasts for the video,
+  or for a run of episodes; size and position can be changed there too.
+- **A clear message for https:// servers**
+  ([#8](https://github.com/jw-notes/JellyFin-PS3/issues/8)). The PS3's TLS is too old for today's
+  reverse proxies, and video can only stream over plain http, so a public https:// address cannot
+  work. Sign-in now says so and asks for the server's http:// address instead of "Could not reach the
+  server (status -1)". The manual explains how to watch away from home through a VPN on the router.
+
 ## 3.6.2
 
 - **Fixed: 480p would not play on newer Jellyfin servers**

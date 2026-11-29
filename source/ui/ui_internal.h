@@ -110,8 +110,16 @@ void xmb_show_item_info(const XMBItem *it);
 // should hand it to the player or to the version overlay -- there is no
 // version to pick until an actual episode is chosen.  Every entry point
 // (home rows, search results, any library list) routes through here so they
-// cannot drift apart again.  Returns false if the TV tab is unavailable.
+// cannot drift apart again.
+//
+// The browser opens in the library the series belongs to: the one being
+// browsed, or, from Home, Search or a details page, the library the server
+// lists among its ancestors.  Backing out then returns to that library, not
+// to the first TV library.  Returns false if no library can hold it.
 bool xmb_open_series(const XMBItem *it);
+
+// The library tab that holds an item, from /Items/{id}/Ancestors, or -1.
+int  xmb_fetch_library_tab_of(const char *item_id);
 
 // Resume-or-restart prompt for a partly-watched item (xmb/ui_info.cpp).
 // Returns seconds to start at (0 = beginning), or <0 if the user cancelled.

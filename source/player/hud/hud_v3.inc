@@ -444,6 +444,8 @@ static void hud_body_v3(u64 elapsed_us, bool paused, bool scrubbing) {
         if (g_hud.menu_visible) {
             // A menu owns the pad: say what its buttons do, and where Triangle goes.
             h[n].glyph = 'V'; h[n].label = TRN("Move");   n++;
+            if (g_hud.menu_sel >= 0 && g_hud.menu_sel < g_hud.menu_n &&
+                g_hud.menu_adjust[g_hud.menu_sel]) { h[n].glyph = 'H'; h[n].label = TRN("Adjust"); n++; }
             h[n].glyph = 'X'; h[n].label = TRN("Select"); n++;
             if (g_hud.menu_switch) { h[n].glyph = 'T'; h[n].label = g_hud.menu_switch; n++; }
             h[n].glyph = 'C'; h[n].label = TRN("Back");   n++;

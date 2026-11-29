@@ -221,7 +221,8 @@ static void draw_ttf_clipped(u32 x, u32 y, const char *text, float px,
 // cards; Continue Watching and episode lists get landscape stills.
 bool xmb_tab_uses_portrait(int tab) {
     if (tab == XMB_TAB_RESUME) return false;
-    if (xmb_kind(tab) == TABKIND_TV && g_tv_depth == 2) return false;   // episodes
+    // Episodes, in whichever library the series was opened (xmb_open_series).
+    if ((xmb_kind(tab) == TABKIND_TV || tab == g_active_tab) && g_tv_depth == 2) return false;
     return true;
 }
 

@@ -15,6 +15,7 @@
 #include "ui_visuals.h"  // drawTTF_face, ttf_text_width_face, ttf_need_text
 #include "subfont.h"
 #include "subcolor.h"
+#include "subtune.h"      // size, position
 #include "rtl_text.h"    // right-to-left subtitle lines
 #include "plog.h"
 #include "meminfo.h"
@@ -23,9 +24,13 @@
 // subtitles.cpp; this is only the on-stack row buffer.
 #define SUB_ROW_MAX 208
 
-// The band is the screen's width and a quarter of its height (at least four
-// lines with their outline): room for ordinary dialogue, text or PGS.
-// Anything taller is cut at the band's bottom edge.
+// The band is the screen's width and a quarter of its height, and at least
+// four lines of the LARGEST subtitle size with their outline, so three lines
+// and their descenders fit at any size: room for ordinary dialogue, text or
+// PGS.  Anything taller is cut at the band's bottom edge.  Sizing for the
+// largest size costs nothing at 1080 lines (a quarter is already taller); at
+// 720 it is 60 rows more than a quarter, about 300 KB each in main and RSX
+// memory, allocated once like the rest of the band.
 #define BAND_H_DEN 4
 
 static u32 *s_stage   = NULL;   // main-RAM compose target (straight alpha)
@@ -45,6 +50,7 @@ struct SubKey {
     u32 hash;                // text: FNV-1a of the cue; pgs: the generation
     u32 fill, outline;
     s32 ow, face;
+    s32 px, margin;          // text size and place (subtune.h)
     s32 x, y, w, h;          // pgs placement
 };
 static SubKey s_key;
@@ -56,7 +62,7 @@ void sub_overlay_alloc(void) {
     // the width must be a multiple of 16.
     s_bw = (display_width + 15u) & ~15u;
     s_bh = display_height / BAND_H_DEN;
-    const u32 four_lines = (display_height >= 720 ? 40u : 30u) * 4u + 16u;
+    const u32 four_lines = (u32)subtune_line_h(subtune_max_px((int)display_height)) * 4u + 16u;
     if (s_bh < four_lines) s_bh = four_lines;
     s_bh = (s_bh + 1u) & ~1u;
     const u32 bytes = s_bw * s_bh * 4;
@@ -155,6 +161,8 @@ void sub_overlay_text(const char *line) {
     key.outline = subcolor_outline();
     key.ow      = subcolor_outline_px(display_height);
     key.face    = subfont_face();
+    key.px      = subtune_px(subtune_size(), (int)display_height);
+    key.margin  = subtune_margin(subtune_pos(), (int)display_height);
 
     if (!s_key_valid || memcmp(&key, &s_key, sizeof key) != 0) {
         s_key = key;
@@ -168,12 +176,12 @@ void sub_overlay_text(const char *line) {
         // package; a humanist sans with a large x-height at semibold or
         // bolder is what reads at a distance.
         const int W  = (int)display_width;
-        const int px = (display_height >= 720) ? 32 : 22;
-        const int lh = px + 8;
+        const int px = key.px;
+        const int lh = subtune_line_h(px);
         const int ow = key.ow;
         int nlines = 1;
         for (const char *q = line; *q; q++) if (*q == '\n') nlines++;
-        const int y_screen = (int)display_height - (int)(display_height / 12) - nlines * lh;
+        const int y_screen = (int)display_height - key.margin - nlines * lh;
         band_place(y_screen - ow - 2);
         int y = y_screen - s_band_y;
 

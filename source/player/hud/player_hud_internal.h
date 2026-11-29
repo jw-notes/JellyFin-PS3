@@ -114,6 +114,8 @@ struct HudState {
     int         menu_choice;   // last X-selected row
     u32         menu_epoch;    // forces recompose when a different menu opens
     const char *menu_switch;   // the sibling list Triangle goes to, NULL = none
+    bool        menu_adjust[MENU_MAX]; // Left / Right step this row (Options' values)
+    int         menu_step;     // -1 / +1 of the last HUD_ACTION_MENU_STEP
 };
 
 extern HudState g_hud;

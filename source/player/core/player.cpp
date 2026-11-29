@@ -65,6 +65,7 @@
 #include "live_buffer.h"
 #include "live_watch.h"   // Live TV: when to ask for a fresh stream
 #include "http.h"         // a channel PlaybackInfo may take longer than 24 s
+#include "subtune.h"      // the subtitle delay: one per playback, or per run of episodes
 
 extern void crash_log(const char *msg);
 
@@ -598,6 +599,7 @@ static char s_chain_src[128]  = "";      // the version's label last played
 
 void player_chain_begin(void) {
     s_chain_on = true;
+    subtune_delay_set(0);       // one release's episodes are usually off by the same amount
     s_chain_lang[0] = s_chain_label[0] = s_chain_src[0] = '\0';
 }
 void player_chain_end(void) {
@@ -845,6 +847,7 @@ void show_player_run(const JFItem *item, u32 resume_secs,
                      const char *media_source_id, const PlayerLocal *local) {
     crash_log("p1 enter");
     picture_load();                  // once; the saved picture size
+    if (!s_chain_on) subtune_delay_set(0);   // a subtitle delay belongs to the file it was set for
     s_last_pos_secs = 0;             // a playback that never gets going leaves no position behind
     s_last_total_secs = 0;
     exit_reports_join();

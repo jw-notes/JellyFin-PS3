@@ -152,7 +152,9 @@ All taken on a real PS3 at 1920×1080. More in the
 - **Lossless HD audio**: TrueHD / Atmos and DTS-HD MA, decoded on the console
   (see [Surround sound](#surround-sound)).
 - **Subtitles rendered by the console** (PGS and text) in 3 fonts and 3 colours,
-  so turning them on no longer means a server-side burn-in. Chinese, Japanese,
+  4 sizes and 5 heights (Settings → Subtitles), so turning them on no longer
+  means a server-side burn-in. **Subtitle Delay** in **Options** moves badly
+  timed subtitles earlier or later while you watch. Chinese, Japanese,
   Korean, Hebrew, Arabic and Persian text included, right to left where it reads that way.
 - **Chapters**: marked on the progress bar, named beside the time while you
   scrub, and listed in **Options** (`Start`), which also holds Audio / Subtitles,
@@ -264,7 +266,8 @@ Notes and limitations:
 ## Requirements
 
 - A PS3 running **Evilnat CFW** or **HEN** (CEX)
-- A **Jellyfin server** the console can reach (a local network is easiest)
+- A **Jellyfin server** the console can reach over **http://** (a local network
+  is easiest; see [Reaching the server](#reaching-the-server-http-not-https))
 - To build it yourself: the **ps3dev toolchain** (`ppu-gcc`, typically installed
   under `/usr/local/ps3dev/`) plus a **PSL1GHT** SDK checkout. Export `PSL1GHT`
   to point at the checkout and `PS3DEV` to your toolchain prefix — the `.pkg`
@@ -300,6 +303,26 @@ the first PS3 user to open the app keeps the existing sign-in.
 General), press `X` at the sign-in screen and the console shows a code; approve
 it in the Jellyfin app on your phone (Settings → Quick Connect). `□` still
 signs in with a username and password.
+
+### Reaching the server: http, not https
+
+Enter the server's **http://** address, such as `http://192.168.1.2:8096`. A
+public **https://** address behind a reverse proxy (Caddy, Nginx Proxy Manager,
+Traefik, SWAG and so on) does not work, and sign-in fails with *No secure
+connection to the server (status -1)*:
+
+- The PS3's own TLS is from 2006: TLS 1.0 with RSA key exchange only. Reverse
+  proxies set up today accept only TLS 1.2 or later with ECDHE key exchange, so
+  the handshake fails before Jellyfin is asked anything.
+- Even where the handshake works, video can't play over https. Decrypting a
+  20-40 Mbps film on the PS3's processor beside the video decoder is not
+  possible, so video streams and downloads always use plain http.
+
+To watch away from home, give the PS3 a way onto your home network instead of
+going through the proxy: a VPN on your router (WireGuard, or a Tailscale subnet
+router; the PS3 can't run a VPN itself), then the server's local http://
+address. Opening plain http to the internet also works, but sends your password
+and everything you watch unencrypted, so it is not recommended.
 
 **Server PC wired to the router and streaming through a debrid plugin?** If
 films buffer and stall over and over, your router may be choking on the
@@ -342,7 +365,11 @@ and `O` stops. `Start` opens **Options** over the player, each row with what it 
 set to now: **Chapters** (pick one and `X` plays from it), **Audio / Subtitles**,
 **Picture**, **Playback Statistics**, and for a show **Next Episode** and **Previous
 Episode** with their names, and **Skip Intros** and **Skip Credits** (`X` steps
-Off, Button, Auto). A live channel has Picture and Playback Statistics. Chapters
+Off, Button, Auto). While subtitles are on, **Subtitle Delay** moves them later
+(`Right`) or earlier (`Left`) by 0.1 s, held to repeat, and `X` puts them back
+in step; it lasts for this video, or for a run of episodes. For text subtitles,
+**Subtitle Size** and **Subtitle Position** change with `Left` / `Right` too, and
+are kept, like the same rows in Settings → Subtitles. A live channel has Picture and Playback Statistics. Chapters
 are marked on the progress bar, and the chapter's name shows beside the time while
 you skip or scrub. When an intro or recap is playing, `X` skips it; during
 the next-episode prompt, `Select` starts the next episode.
@@ -415,7 +442,7 @@ resumes it; `O` goes up a folder, `L2`/`R2` page through a long one.
 | Button          | Action                                                            |
 |-----------------|-------------------------------------------------------------------|
 | O               | Stop / exit player (O closes an open menu first)                  |
-| Start           | Options: Chapters, Audio / Subtitles, Picture, Playback Statistics, Next / Previous Episode, Skip Intros / Credits. Start again closes it |
+| Start           | Options: Chapters, Audio / Subtitles, Subtitle Delay / Size / Position (`Left`/`Right`), Picture, Playback Statistics, Next / Previous Episode, Skip Intros / Credits. Start again closes it |
 | Square          | Hide the player bar before its timeout                            |
 | Left / Right    | Seek bar highlighted (how the bar comes up): tap for 10 s, hold to glide, faster the longer you hold. On the controls: move between them |
 | Up / Down       | Up from the seek bar to the controls, Down back |
