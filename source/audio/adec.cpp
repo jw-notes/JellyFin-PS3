@@ -114,6 +114,7 @@ static sys_mutex_t      s_pcm_mtx;
 static u64  s_pts_origin_us   = 0;      // local files: taken off every PES PTS (adec_set_pts_origin_us)
 static u64  s_next_pcm_pts_us = 0;
 static u64  s_read_pts_us     = 0;
+static u64  s_first_pts_us    = 0;      // the stream's first PES PTS: adec_get_first_pts_us()
 static bool s_pts_valid       = false;
 
 // ---- PES queue ----
@@ -345,8 +346,9 @@ static void adec_decode_pes(const u8 *pes, int pes_len, bool cont) {
         sysMutexLock(s_pcm_mtx, 0);
         s_next_pcm_pts_us = pes_pts_us;
         if (!s_pts_valid) {
-            s_read_pts_us = pes_pts_us;
-            s_pts_valid   = true;
+            s_read_pts_us  = pes_pts_us;
+            s_first_pts_us = pes_pts_us;
+            s_pts_valid    = true;
 #if BUILD_FOR_RPCS3
             { char b[64];
               snprintf(b, sizeof(b), "adec_first_pes: pts=%lluus",
@@ -723,6 +725,13 @@ int adec_read_pcm(float *buf, int n_frames) {
         s_read_pts_us += ((u64)got * 1000000ULL) / 48000ULL;
     sysMutexUnlock(s_pcm_mtx);
     return got;
+}
+
+u64 adec_get_first_pts_us(void) {
+    sysMutexLock(s_pcm_mtx, 0);
+    u64 first = s_pts_valid ? s_first_pts_us : 0;
+    sysMutexUnlock(s_pcm_mtx);
+    return first;
 }
 
 u64 adec_get_read_pts_us(void) {

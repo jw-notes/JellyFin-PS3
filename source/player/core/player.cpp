@@ -1230,6 +1230,8 @@ void show_player_run(const JFItem *item, u32 resume_secs,
     video_set_audio_pid(0);
     video_set_pts_origin_us(0);
     adec_set_pts_origin_us(0);
+    // A server stream's position counts from its first sound (media_clock.h).
+    audio_position_from_first_pts(!local && !live);
     ps.sock = local ? (player_local_open(&ps, (u64)resume_secs * 1000000ULL) ? ps.sock : -1)
                     : stream_open(url);
     // The server can lose a channel it opened moments ago and answer the
@@ -1630,7 +1632,7 @@ void show_player_run(const JFItem *item, u32 resume_secs,
         int  auto_secs  = -1;
         in_auto_window  = false;
         if (have_next && ps.total_secs > 90) {
-            const s64 pos   = (s64)((ps.play_base_us + audio_get_clock_us()) / 1000000ULL);
+            const s64 pos   = (s64)((ps.play_base_us + audio_get_position_us()) / 1000000ULL);
             const s64 total = (s64)ps.total_secs;
             const double outro = skip_credits_mode() == SKIP_OFF ? -1.0 : segments_outro_start();
             s64 cd_start = total - 25;
@@ -1664,7 +1666,7 @@ void show_player_run(const JFItem *item, u32 resume_secs,
         // The HUD owns the D-pad (focus navigation) and X (activates the
         // focused control: play/pause, REW/FF, AUDIO, or CC), returning the
         // action to perform.
-        const double seg_pos = (double)(ps.play_base_us + audio_get_clock_us()) / 1e6;
+        const double seg_pos = (double)(ps.play_base_us + audio_get_position_us()) / 1e6;
         const MediaSegment *skip_seg = (ps.paused || live) ? NULL : segments_at(seg_pos);
         const SkipMode skip_mode = !skip_seg ? SKIP_OFF
             : skip_seg->type == SEG_OUTRO ? skip_credits_mode() : skip_intro_mode();
@@ -1808,7 +1810,7 @@ void show_player_run(const JFItem *item, u32 resume_secs,
             slog_state("PLAYBACK_%s pos=%llus",
                        ps.paused ? "PAUSED" : "RESUMED",
                        (unsigned long long)((ps.play_base_us +
-                           audio_get_clock_us()) / 1000000ULL));
+                           audio_get_position_us()) / 1000000ULL));
         }
 
         if (live && !live_label) {
@@ -1914,7 +1916,7 @@ void show_player_run(const JFItem *item, u32 resume_secs,
                            (long long)avsync_get_smoothed_diff(),
                            (int)avsync_is_locked(), jbuf_count(),
                            (unsigned long long)((ps.play_base_us +
-                               audio_get_clock_us()) / 1000000ULL),
+                               audio_get_position_us()) / 1000000ULL),
                            ps.frame_count);
             }
         }
@@ -1967,7 +1969,7 @@ void show_player_run(const JFItem *item, u32 resume_secs,
         }
         if (ps.frame_count > 0 && !hud_is_visible() && !ps.paused && s_skip_badge_on) {
             const MediaSegment *seg = segments_at(
-                (double)(ps.play_base_us + audio_get_clock_us()) / 1e6);
+                (double)(ps.play_base_us + audio_get_position_us()) / 1e6);
             if (seg) {
                 const char *lbl = media_segment_skip_label(seg->type);
                 if (prompts_on_gpu()) player_draw_skip_badge_gpu(lbl);
@@ -2020,7 +2022,7 @@ void show_player_run(const JFItem *item, u32 resume_secs,
 
     // Final position for the server's resume bookmark — read before the
     // audio clock is torn down.
-    u64 final_pos_ticks = live ? 0ULL : (ps.play_base_us + audio_get_clock_us()) * 10ULL;
+    u64 final_pos_ticks = live ? 0ULL : (ps.play_base_us + audio_get_position_us()) * 10ULL;
     s_last_pos_secs = (u32)(final_pos_ticks / 10000000ULL);
     s_last_total_secs = ps.total_secs;
 

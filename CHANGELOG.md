@@ -10,6 +10,19 @@ public: it froze on the Home screen on real hardware, ran out of memory at
 1080p, and had sign-in and update-check bugs (see 3.3.0 below). vortigauntlet's own release notes for 3.2.3
 and earlier are kept at the end, as he wrote them.
 
+## 3.6.4
+
+- **Fixed: subtitles came early** ([#12](https://github.com/jw-notes/JellyFin-PS3/issues/12)).
+  Jellyfin's stream never starts its clock at 0: the sound begins about 1.4 s in, and after a
+  resume or a seek later still, by as much as the gap between the video's keyframes. The player
+  counted that as time watched, so subtitles showed about 1.5 s early from the start of a video and
+  several seconds early after resuming. Positions now count from the stream's first sound, so
+  subtitles line up with the delay at 0.0 s, and the time on the player bar, skips and resume points
+  are right too.
+- **Fixed: dots and dashes around subtitles** ([#11](https://github.com/jw-notes/JellyFin-PS3/issues/11)).
+  The tops of some characters (digits, brackets, some capitals) reach above the line the overlay
+  cleared between lines, and were left behind to show up beside later ones.
+
 ## 3.6.3
 
 - **Fixed: backing out of a show went to the wrong library**

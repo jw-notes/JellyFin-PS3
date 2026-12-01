@@ -6,6 +6,7 @@
 #include "player_stats.h"
 #include "centermix.h"
 #include "ui_sfx.h"
+#include "media_clock.h"       // audio_get_position_us
 
 #include <stdio.h>
 #include <string.h>
@@ -129,6 +130,15 @@ u64 audio_get_clock_us(void) {
         ((u64)(s_num_blocks - 1) * AUDIO_BLOCK_SAMPLES * 1000000ULL)
         / 48000ULL;
     return (read_pts > hw_latency_us) ? (read_pts - hw_latency_us) : 0;
+}
+
+static bool s_pos_from_first = false;
+
+void audio_position_from_first_pts(bool on) { s_pos_from_first = on; }
+
+u64 audio_get_position_us(void) {
+    return media_clock_played_us(audio_get_clock_us(), adec_get_first_pts_us(),
+                                 s_pos_from_first);
 }
 
 bool audio_clock_valid(void) {

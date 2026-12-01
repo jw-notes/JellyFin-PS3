@@ -47,7 +47,7 @@ HudAction hud_handle_input(bool l2_pressed, bool r2_pressed, bool paused);
 int       hud_seek_delta(void);
 
 // Draw the overlay onto the current framebuffer.  Must be called after rsxSync().
-// elapsed_us: microseconds of playback elapsed (from audio_get_clock_us()).
+// elapsed_us: microseconds of playback elapsed (from audio_get_position_us()).
 // scrubbing: true only during an active L2/R2 hold-scrub (player_seek.cpp's
 // SEEK_SCRUB state) -- draws the trickplay preview card above the seek bar
 // when a tile is available (trickplay.h). Never true for a quick tap, so a

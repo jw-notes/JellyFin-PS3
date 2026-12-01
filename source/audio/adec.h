@@ -110,3 +110,7 @@ void adec_push_frames(const float *frames, int n);
 // PTS (stream microseconds) of the next sample adec_read_pcm() would return.
 // Returns 0 until the first PES with a PTS has been decoded.
 u64  adec_get_read_pts_us(void);
+
+// PTS (stream microseconds) of the stream's first decoded PES, the sound at
+// its start.  0 until then; a flush starts it again.
+u64  adec_get_first_pts_us(void);

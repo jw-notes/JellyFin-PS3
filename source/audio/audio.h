@@ -60,6 +60,15 @@ u64  audio_block_count(void);
 // falls back to DMA block count until the first PTS arrives.
 u64  audio_get_clock_us(void);
 
+// Microseconds of the current stream played since its first sound: what
+// play_base_us is added to for a position (media_clock.h).  The same as
+// audio_get_clock_us() unless audio_position_from_first_pts(true).
+u64  audio_get_position_us(void);
+
+// Server streams: measure audio_get_position_us() from the stream's first audio
+// PTS.  Local files and Live TV leave it off.  Set per session.
+void audio_position_from_first_pts(bool on);
+
 // True once PTS tracking has started (first decoded PES with a valid PTS).
 bool audio_clock_valid(void);
 

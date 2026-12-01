@@ -178,10 +178,10 @@ struct PlayerState {
     volatile bool dec_run;       // decode-thread stop flag (toggled on seek)
     int      frame_count;
 
-    // Absolute media time (us) corresponding to the current stream's PTS 0.
-    // Jellyfin restarts the transcode PTS at 0 on the initial open and on every
-    // seek, so the audio clock alone is stream-relative. Absolute position is
-    // play_base_us + audio_get_clock_us(); the base advances on each seek.
+    // Absolute media time (us) at the current stream's first sound.  Jellyfin
+    // starts a new transcode on the initial open and on every seek, so the
+    // audio clock alone is stream-relative. Absolute position is
+    // play_base_us + audio_get_position_us(); the base advances on each seek.
     u64      play_base_us;
     int      seek_dbg_frames;    // >0: log HUD elapsed for this many frames
     // When a seek lands while the video is PAUSED, the normal display gate

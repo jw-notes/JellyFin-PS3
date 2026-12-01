@@ -418,7 +418,7 @@ one_to_one_done: ;
     if (ps->seek_dbg_frames > 0) {
         ps->seek_dbg_frames--;
         if (ps->seek_dbg_frames % 15 == 0) {
-            u64 clk = audio_get_clock_us();
+            u64 clk = audio_get_position_us();
             char buf[128];
             snprintf(buf, sizeof(buf),
                 "seek_dbg: shown=%llus (base=%llus + clk=%llus) jbuf=%d paused=%d",
@@ -440,7 +440,7 @@ one_to_one_done: ;
     // The delay set in Options moves the file's lines against the picture.
     u64 cue_ms = 0;
     if (subs_active() && ps->frame_count > 0 &&
-        subtune_cue_time((ps->play_base_us + audio_get_clock_us()) / 1000ULL,
+        subtune_cue_time((ps->play_base_us + audio_get_position_us()) / 1000ULL,
                          subtune_delay_ms(), &cue_ms)) {
         if (subs_is_pgs()) sub_overlay_pgs(subs_pgs_at(cue_ms), subs_pgs_generation());
         else               sub_overlay_text(subs_text_at(cue_ms));
@@ -460,7 +460,7 @@ one_to_one_done: ;
         // While a seek is armed, show where the accumulated skip will land so
         // the user can keep tapping toward the right spot before it fires.
         hud_set_scrub_moving(ps->seek.state == SEEK_SCRUB || ps->seek.pending_secs != 0);
-        u64 hud_elapsed = ps->play_base_us + audio_get_clock_us();
+        u64 hud_elapsed = ps->play_base_us + audio_get_position_us();
         if (ps->seek.pending_secs != 0) {   // tap armed or scrubbing: preview target
             s64 prev = (s64)hud_elapsed + (s64)ps->seek.pending_secs * 1000000LL;
             hud_elapsed = prev < 0 ? 0 : (u64)prev;

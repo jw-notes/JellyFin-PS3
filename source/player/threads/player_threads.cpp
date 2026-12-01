@@ -566,7 +566,7 @@ void progress_thread_fn(void *arg) {
         if (++tick < 40) continue;   // report every ~10 s
         tick = 0;
         if (!g_prog.pos_valid) continue;  // mid-seek flush: position unstable
-        u64 pos_ticks = (g_prog.base_us + audio_get_clock_us()) * 10ULL;
+        u64 pos_ticks = (g_prog.base_us + audio_get_position_us()) * 10ULL;
         snprintf(sess, sizeof sess, "%s", g_prog.sess);   // re-minted per seek
         snprintf(item, sizeof item, "%s", g_prog.item);   // a live channel changes
         snprintf(live_id, sizeof live_id, "%s", g_prog.live_id);

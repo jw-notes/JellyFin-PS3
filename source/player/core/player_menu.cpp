@@ -16,7 +16,7 @@
 #include "chapters.h"
 #include "player_picture.h"   // picture_cycle_aspect
 #include "timing.h"
-#include "audio.h"           // audio_get_clock_us
+#include "audio.h"           // audio_get_position_us
 #include "autoskip.h"        // Skip Intros / Skip Credits
 #include "statsovl.h"        // Playback Statistics
 #include "subtune.h"         // subtitle delay, size and position
@@ -65,7 +65,7 @@ static char        s_chap_lab[JF_MAX_CHAPTERS][64];
 static const char *s_chap_items[JF_MAX_CHAPTERS];
 
 static double chapters_pos_secs(const PlayerState *ps) {
-    return (double)(ps->play_base_us + audio_get_clock_us()) / 1e6;
+    return (double)(ps->play_base_us + audio_get_position_us()) / 1e6;
 }
 
 static void chapters_banner(const char *line) {

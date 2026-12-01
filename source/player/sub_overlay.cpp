@@ -181,12 +181,18 @@ void sub_overlay_text(const char *line) {
         const int ow = key.ow;
         int nlines = 1;
         for (const char *q = line; *q; q++) if (*q == '\n') nlines++;
+        // Glyphs rise above the face's ascent: Rodin's digits, brackets and
+        // some capitals by up to 7% of the size.  Every row a glyph can reach
+        // must be inside [top, bottom) below, or the next compose neither
+        // wipes nor uploads it, and a later, taller cue shows it as stray
+        // dots and dashes (#11).  A quarter of the size is ample.
+        const int rise = px / 4;
         const int y_screen = (int)display_height - key.margin - nlines * lh;
-        band_place(y_screen - ow - 2);
+        band_place(y_screen - ow - rise);
         int y = y_screen - s_band_y;
 
         compose_begin();
-        const int top = y - ow;
+        const int top = y - ow - rise;
         const char *p2 = line;
         char row[SUB_ROW_MAX];
         while (*p2) {

@@ -61,7 +61,7 @@ static void subs_after_seek(void) { subs_reset_cursor(); }
 // at -- same base+clock+pending_secs arithmetic player_execute_seek() uses
 // to compute its real seek target, just not yet committed to a reopen.
 static u32 scrub_target_ms(const PlayerState *ps) {
-    s64 cur_us    = (s64)ps->play_base_us + (s64)audio_get_clock_us();
+    s64 cur_us    = (s64)ps->play_base_us + (s64)audio_get_position_us();
     s64 target_us = cur_us + (s64)ps->seek.pending_secs * 1000000LL;
     if (target_us < 0) target_us = 0;
     return (u32)(target_us / 1000);
@@ -103,7 +103,7 @@ HudAction player_seek_input_update(PlayerState *ps, HudAction act) {
     if (dir == 0 && sk->dir != 0 &&
         now - sk->active_us < (sk->pad ? SEEK_GRACE_PAD_US : SEEK_GRACE_US))
         dir = sk->dir;
-    const s64 pos_ms = (s64)((ps->play_base_us + audio_get_clock_us()) / 1000ULL);
+    const s64 pos_ms = (s64)((ps->play_base_us + audio_get_position_us()) / 1000ULL);
 
     switch (sk->state) {
     case SEEK_IDLE:
@@ -206,7 +206,7 @@ bool player_execute_seek(PlayerState *ps) {
     // Compute target from the ABSOLUTE position (base + stream clock),
     // not the stream-relative audio clock — otherwise each seek would
     // be measured from the post-seek stream's PTS 0 and walk backward.
-    s64 cur_us    = (s64)ps->play_base_us + (s64)audio_get_clock_us();
+    s64 cur_us    = (s64)ps->play_base_us + (s64)audio_get_position_us();
     s64 target_us = ps->live ? 0 : cur_us + (s64)delta * 1000000LL;
     if (target_us < 0) target_us = 0;
     if (!ps->live && ps->total_secs > 0 &&
