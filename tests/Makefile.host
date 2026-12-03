@@ -70,7 +70,7 @@ all: test_livetv_quality test_classic_library test_release_version test_login_os
      test_wave_cam test_wave_light test_wave_gel test_spine test_depth test_facts test_stream_budget \
      test_experience test_json_unescape test_boot_seq \
      test_wave_nav test_daynight test_canyon test_display_mode test_wave_look test_wave_drop test_offline test_stream_request test_jbuf_order \
-     test_settings_model test_settings_model_nostats test_userdata test_livetv test_server_discovery test_rx_gap test_home_order test_rtl_text test_subtune test_media_clock test_scrub_motion test_http_range test_livetv_prefs test_chapters test_wol test_icons test_live_watch test_picture_resume test_mohasi_fs test_lfs_path test_lfs test_h264_sps test_mkv_demux test_mkv_ts test_mp4_demux test_local_sidecar test_local_probe test_local_play test_local_names test_local_resume test_resample test_aac test_flac test_lossless test_sub_conv test_local_subs test_local_tags test_local_audio test_local_music test_music_engine test_i18n test_i18n_text test_line_break test_clock_fmt
+     test_settings_model test_settings_model_nostats test_userdata test_livetv test_server_discovery test_rx_gap test_home_order test_rtl_text test_subtune test_media_clock test_scrub_motion test_http_range test_livetv_prefs test_chapters test_wol test_icons test_live_watch test_picture_resume test_mohasi_fs test_lfs_path test_lfs test_h264_sps test_mkv_demux test_mkv_ts test_mp4_demux test_local_sidecar test_local_probe test_local_play test_local_names test_local_resume test_resample test_aac test_flac test_lossless test_sub_conv test_local_subs test_local_tags test_local_audio test_local_music test_music_engine test_i18n test_i18n_text test_line_break test_sub_wrap test_clock_fmt
 
 test_release_version: test_release_version.cpp ../source/net/release_version.h ../source/net/update_check.h
 	$(CXX) $(CXXFLAGS) -Wextra -o $@ test_release_version.cpp
@@ -455,9 +455,10 @@ check-app-version:
 	@v=$$(sed -n 's/^#define APP_VERSION "\(.*\)"/\1/p' ../source/net/update_check.h); \
 	sfo=$$(grep -A1 'name="APP_VER"' ../sfo.xml | tail -1 | tr -d ' \t\r'); \
 	log=$$(grep -m1 '^## ' ../CHANGELOG.md | sed 's/^## //' | tr -d '\r'); \
+	about=$$(sed -n 's/.*K_VER, *"\([0-9.]*\)".*/\1/p' ../source/ui/render/ui_about.cpp | head -1); \
 	want=$$(echo $$v | awk -F. '{ printf "%02d.%d%d", $$1, $$2, $$3 }'); \
-	if [ "$$sfo" != "$$want" ] || [ "$$log" != "$$v" ]; then \
-	    echo "version mismatch: APP_VERSION=$$v (APP_VER $$want) sfo.xml=$$sfo CHANGELOG=$$log"; exit 1; fi; \
+	if [ "$$sfo" != "$$want" ] || [ "$$log" != "$$v" ] || [ "$$about" != "$$v" ]; then \
+	    echo "version mismatch: APP_VERSION=$$v (APP_VER $$want) sfo.xml=$$sfo CHANGELOG=$$log About=$$about"; exit 1; fi; \
 	echo "version: $$v everywhere (APP_VER $$sfo)"
 
 check-mohasi-readonly:
@@ -705,6 +706,7 @@ check: all tones51.ac3 tones51.spdif tones51.dts tones51.thd tones51.thd.ref ton
 	./test_i18n
 	./test_i18n_text
 	./test_line_break
+	./test_sub_wrap
 	./test_clock_fmt
 	python3 ../tools/i18n.py check
 	$(MAKE) -f Makefile.host check-app-version
@@ -730,7 +732,7 @@ clean:
 	      test_wave_audio test_wave_motion test_wave_render_map \
 	      test_wave_cam test_wave_light test_wave_gel test_spine test_depth test_facts test_stream_budget test_experience test_json_unescape test_boot_seq test_display_mode \
 	      test_offline test_stream_request track_codec_host.o \
-	      test_settings_model test_settings_model_nostats test_userdata test_livetv test_server_discovery test_rx_gap test_home_order test_rtl_text test_subtune test_media_clock test_scrub_motion test_http_range test_livetv_prefs test_chapters test_wol test_icons test_live_watch test_picture_resume \
+	      test_settings_model test_settings_model_nostats test_userdata test_livetv test_server_discovery test_rx_gap test_home_order test_rtl_text test_subtune test_sub_wrap test_media_clock test_scrub_motion test_http_range test_livetv_prefs test_chapters test_wol test_icons test_live_watch test_picture_resume \
 	      test_mohasi_fs test_mohasi_fs_be test_lfs_path \
 	      tones51.ac3 tones51.dts tones51.thd tones51.thd.ref test_mp4_demux test_local_sidecar $(MP4_FIXTURES)
 
@@ -1073,6 +1075,9 @@ test_i18n_text: test_i18n_text.cpp ../source/ui/settings_model.c ../source/i18n/
 # Where to break a line of server text: spaces, CJK without spaces, never inside a UTF-8 sequence.
 test_line_break: test_line_break.c ../source/ui/render/line_break.h
 	$(CC) $(CFLAGS) -Wextra -I../source/ui/render -o $@ test_line_break.c
+
+test_sub_wrap: test_sub_wrap.c ../source/util/sub_wrap.h ../source/ui/render/line_break.h
+	$(CC) $(CFLAGS) -Wextra -I../source/util -I../source/ui/render -o $@ test_sub_wrap.c
 
 # The corner clock and date, as the XMB writes them.
 test_clock_fmt: test_clock_fmt.c ../source/ui/render/clock_fmt.h ../source/ui/render/detail_meta.h

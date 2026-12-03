@@ -10,6 +10,15 @@ public: it froze on the Home screen on real hardware, ran out of memory at
 1080p, and had sign-in and update-check bugs (see 3.3.0 below). vortigauntlet's own release notes for 3.2.3
 and earlier are kept at the end, as he wrote them.
 
+## 3.6.5
+
+- **Fixed: long subtitles ran off both sides of the screen**
+  ([#14](https://github.com/jw-notes/JellyFin-PS3/issues/14)). A line of dialogue the subtitle file
+  doesn't break itself was drawn as one row, however wide. It now wraps onto a second row at a
+  space and stays inside the title-safe area, so a TV that overscans doesn't cut it either. A long
+  cue at a large size that would need more rows than fit is drawn a little smaller instead.
+- **About → Updates lists 3.6.1 to 3.6.4.** It had stopped at 3.6.0.
+
 ## 3.6.4
 
 - **Fixed: subtitles came early** ([#12](https://github.com/jw-notes/JellyFin-PS3/issues/12)).

@@ -17,12 +17,28 @@
 #include "subcolor.h"
 #include "subtune.h"      // size, position
 #include "rtl_text.h"    // right-to-left subtitle lines
+#include "sub_wrap.h"    // a cue's rows, wrapped to the screen
 #include "plog.h"
 #include "meminfo.h"
 
 // Longest single rendered line.  Cues are capped well below this in
 // subtitles.cpp; this is only the on-stack row buffer.
 #define SUB_ROW_MAX 208
+// Most rows one cue is drawn as.  A 200-byte cue at Extra Large on a 4:3
+// screen wraps to about five.
+#define SUB_ROWS_MAX 8
+// Rows are wrapped to the middle nine-tenths of the screen: the title-safe
+// width, which an overscanning CRT or plasma does not cut.
+#define SUB_SAFE_NUM 9
+#define SUB_SAFE_DEN 10
+
+namespace {
+struct WrapCtx { float px; int face; };
+int wrap_width(const char *ch, void *ctx) {
+    const WrapCtx *c = (const WrapCtx *)ctx;
+    return ttf_text_width_face(ch, c->px, c->face);
+}
+}
 
 // The band is the screen's width and a quarter of its height, and at least
 // four lines of the LARGEST subtitle size with their outline, so three lines
@@ -176,11 +192,33 @@ void sub_overlay_text(const char *line) {
         // package; a humanist sans with a large x-height at semibold or
         // bolder is what reads at a distance.
         const int W  = (int)display_width;
-        const int px = key.px;
-        const int lh = subtune_line_h(px);
         const int ow = key.ow;
-        int nlines = 1;
-        for (const char *q = line; *q; q++) if (*q == '\n') nlines++;
+        // The cue's own line breaks, and a line too wide for the title-safe
+        // width wrapped at a space (#14).  Measured in the order the text is
+        // stored; a right-to-left row is put in drawing order after.  Widths
+        // are per character, without kerning, so the outline's room on both
+        // sides plus a character's worth of slack keeps a row inside.
+        //
+        // A cue that wraps to more rows than the band holds (a long one at
+        // a large size on a 480-line screen) is drawn a step smaller, down
+        // to the smallest size, rather than losing its last row.
+        const int min_px = subtune_px(0, (int)display_height);
+        int px = key.px;
+        sub_row_t rows[SUB_ROWS_MAX];
+        int nlines;
+        for (;;) {
+            WrapCtx wc = { (float)px, key.face };
+            int max_w = W * SUB_SAFE_NUM / SUB_SAFE_DEN - 2 * ow - px / 2;
+            if (max_w < px) max_w = px;
+            nlines = sub_wrap(line, max_w, SUB_ROW_MAX - 1, wrap_width, &wc,
+                              rows, SUB_ROWS_MAX);
+            const int need = 2 * ow + px / 4 + nlines * subtune_line_h(px);
+            if (need <= (int)s_bh || px <= min_px) break;
+            px = px * 9 / 10;
+            if (px < min_px) px = min_px;
+        }
+        if (nlines <= 0) { sub_overlay_none(); return; }
+        const int lh = subtune_line_h(px);
         // Glyphs rise above the face's ascent: Rodin's digits, brackets and
         // some capitals by up to 7% of the size.  Every row a glyph can reach
         // must be inside [top, bottom) below, or the next compose neither
@@ -193,13 +231,11 @@ void sub_overlay_text(const char *line) {
 
         compose_begin();
         const int top = y - ow - rise;
-        const char *p2 = line;
         char row[SUB_ROW_MAX];
-        while (*p2) {
-            const char *nl = strchr(p2, '\n');
-            int len = nl ? (int)(nl - p2) : (int)strlen(p2);
+        for (int r = 0; r < nlines; r++) {
+            int len = rows[r].len;
             if (len > SUB_ROW_MAX - 1) len = SUB_ROW_MAX - 1;
-            memcpy(row, p2, len); row[len] = '\0';
+            memcpy(row, line + rows[r].start, len); row[len] = '\0';
 
             // Hebrew, Arabic, Persian: shaped and put in the order it is drawn.
             char vis[SUB_ROW_MAX * 2];
@@ -220,8 +256,6 @@ void sub_overlay_text(const char *line) {
                 drawTTF_face((u32)x, (u32)y, draw, (float)px, key.fill, key.face);
 
             y += lh;
-            if (!nl) break;
-            p2 = nl + 1;
         }
         // Glyphs can reach below their line box (descenders); a full extra
         // line of margin is cheap and certain.

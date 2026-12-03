@@ -24,6 +24,22 @@ struct Line { Kind kind; const char *a; const char *b; };   // b: right column (
 // Updates: the last releases, newest first, from CHANGELOG.md in short.
 // Add the new release at the top with each one.
 const Line k_updates[] = {
+    { K_VER,  "3.6.5", NULL },
+    { K_ITEM, TRN("Long subtitles wrap onto a second row instead of running off the screen."), NULL },
+    { K_VER,  "3.6.4", NULL },
+    { K_ITEM, TRN("Subtitles line up with the sound, from the start and after resuming."), NULL },
+    { K_ITEM, TRN("Fixed stray dots and dashes beside subtitles."), NULL },
+    { K_VER,  "3.6.3", NULL },
+    { K_ITEM, TRN("A series opens in its own library, so {O} goes back to the right one."), NULL },
+    { K_ITEM, TRN("Subtitle size, position and delay, in Settings and in Options."), NULL },
+    { K_ITEM, TRN("A clear message for https:// server addresses."), NULL },
+    { K_VER,  "3.6.2", NULL },
+    { K_ITEM, TRN("Fixed 480p not playing on newer Jellyfin servers."), NULL },
+    { K_ITEM, TRN("Folders in mixed libraries open and list what is inside."), NULL },
+    { K_ITEM, TRN("Watched titles in collections and folders show a full progress bar."), NULL },
+    { K_VER,  "3.6.1", NULL },
+    { K_ITEM, TRN("Fixed subtitles flickering, hiding behind the picture or not showing."), NULL },
+    { K_ITEM, TRN("Playback statistics laid out like the PS4 version."), NULL },
     { K_VER,  "3.6.0", NULL },
     { K_ITEM, TRN("Fixed episodes ending minutes early, and the sound drifting after a seek."), NULL },
     { K_ITEM, TRN("Fixed a freeze when leaving a file's page on a USB drive."), NULL },
