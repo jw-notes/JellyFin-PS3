@@ -393,7 +393,7 @@ void xmb_cpu_draw_search_results(void) {
             drawRect((u32)bx, (u32)by, (u32)bw, UIS_H(3), XMB_ACCENT);
             int px, py, pw, ph;
             sr_poster_rect(bx, by, bw, bh, &px, &py, &pw, &ph);
-            xmb_cpu_blit_thumb_scaled(g_search_results[g_search_sel].id, px, py, pw, ph);
+            xmb_cpu_blit_thumb_scaled(xmb_item_art(&g_search_results[g_search_sel]), px, py, pw, ph);
         }
     }
     int results_y = xmb_search_results_y();
@@ -420,7 +420,7 @@ void xmb_cpu_draw_search_results(void) {
             drawRect((u32)(list_x - UIS_W(4)), (u32)iy,
                      UIS_W(3), (u32)XMB_ROW_H, XMB_ACCENT);
         }
-        xmb_cpu_blit_thumb_scaled(g_search_results[idx].id,
+        xmb_cpu_blit_thumb_scaled(xmb_item_art(&g_search_results[idx]),
                                   list_x + UIS_W(16),
                                   iy + (XMB_ROW_H - XMB_THUMB_H) / 2,
                                   XMB_THUMB_W, XMB_THUMB_H);

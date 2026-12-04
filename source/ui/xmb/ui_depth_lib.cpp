@@ -122,12 +122,11 @@ static bool lib_card(const void *vctx, int i, DepthCard *out) {
     const XMBItem *it = &v->items[i];
     depth_column_grid_box(i, v->sel, v->e, v->shape, v->anchor_x, &v->xf, &v->g,
                           &out->box);
-    out->img_id = it->id;
-    out->src_w  = v->gg.card_w;
-    out->src_h  = v->gg.card_h;
+    thumb_fit(v->gg.card_w, v->gg.card_h, &out->src_w, &out->src_h);
     // Same rule the grid uses for which image a card shows.
     out->img = (!v->gg.portrait && !lib_music_type(it->type) && it->has_thumb)
              ? THUMB_IMG_THUMB : THUMB_IMG_PRIMARY;
+    out->img_id = out->img == THUMB_IMG_THUMB ? it->id : xmb_item_art(it);
     // The halo marks the focus in the column and fades as it swings; the
     // grid's own focus ring takes over at the hand-over.
     out->halo = i == v->sel ? 1.0f - v->e : 0.0f;
@@ -170,7 +169,9 @@ void depth_lib_prefetch(int tab, int n) {
         const XMBItem *it = &items[i];
         const ThumbImg img = (!gg.portrait && !lib_music_type(it->type) && it->has_thumb)
                            ? THUMB_IMG_THUMB : THUMB_IMG_PRIMARY;
-        thumb_request(it->id, gg.card_w, gg.card_h, img);
+        int sw, sh;
+        thumb_fit(gg.card_w, gg.card_h, &sw, &sh);
+        thumb_request(img == THUMB_IMG_THUMB ? it->id : xmb_item_art(it), sw, sh, img);
     }
 }
 

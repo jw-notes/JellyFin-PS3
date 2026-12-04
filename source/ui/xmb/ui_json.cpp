@@ -254,8 +254,22 @@ int parse_xmb_items_each(const char *json, XMBItem *arr, int max,
             xmb_json_first_arr_str(obj, olen, "Artists",
                                    it.artist, sizeof(it.artist));
         if (is_audio)
-            xmb_json_str_range(obj, olen, "AlbumId",
-                               it.album_id, sizeof(it.album_id));
+            xmb_json_str_range(obj, olen, "AlbumId", it.art_id, sizeof(it.art_id));
+        else if (strcmp(it.type, "Season") == 0 || strcmp(it.type, "Episode") == 0)
+            xmb_json_str_range(obj, olen, "SeriesId", it.art_id, sizeof(it.art_id));
+        // Only when the reply carries ImageTags at all: a listing fetched
+        // without images says nothing about which ones exist.  The quoted key
+        // with a string value is the tag itself; "SeriesPrimaryImageTag" and
+        // ImageBlurHashes' "Primary":{ cannot match.
+        {
+            static const char k_tags[] = "\"ImageTags\":{";
+            const int klen = (int)sizeof k_tags - 1;
+            bool listed = false;
+            for (int i = 0; i + klen <= olen && !listed; i++)
+                listed = memcmp(obj + i, k_tags, (size_t)klen) == 0;
+            char tag[8];
+            it.no_primary = (listed && !xmb_json_str_range(obj, olen, "Primary", tag, sizeof tag)) ? 1 : 0;
+        }
 
         decode_unicode_escapes(it.name);
         decode_unicode_escapes(it.genre);

@@ -10,6 +10,21 @@ public: it froze on the Home screen on real hardware, ran out of memory at
 1080p, and had sign-in and update-check bugs (see 3.3.0 below). vortigauntlet's own release notes for 3.2.3
 and earlier are kept at the end, as he wrote them.
 
+## 3.6.6
+
+- **Fixed: episodes never loaded their pictures in the Classic layout.** Classic's episode cards
+  are wider than the space the picture cache keeps for each image, so every episode stayed a
+  loading placeholder. A card bigger than that space now fetches its picture a little smaller and
+  draws it stretched to fit, as the PS4 version does.
+- **Fixed: some posters stopped loading after watching a video.** A video smaller than the size the
+  player set aside at start-up made it keep about 16 MB more for the rest of the session, which
+  left the picture cache short and some cards blank until a restart. The player now reuses what it
+  set aside, and the cache picks up any memory that comes free later.
+- **Seasons, episodes and songs with no picture of their own show the series poster or album
+  cover**, as the web client does, instead of a blank card.
+- **Wide cards load faster.** They fetched the wide picture they show and the poster they don't,
+  taking two places in the cache for each card.
+
 ## 3.6.5
 
 - **Fixed: long subtitles ran off both sides of the screen**

@@ -9,9 +9,9 @@ extern const int i18n_n;
 extern const char *const i18n_keys[];
 extern const char *const *const i18n_text[LANG__COUNT];
 
-const int i18n_n = 748;
+const int i18n_n = 751;
 
-const char *const i18n_keys[748] = {
+const char *const i18n_keys[751] = {
     "  %s  %s free",
     "  (can't be decoded yet)",
     "%.1f MB",
@@ -248,7 +248,9 @@ const char *const i18n_keys[748] = {
     "Fixed 480p not playing on newer Jellyfin servers.",
     "Fixed a FLAC decoding bug with damaged files.",
     "Fixed a freeze when leaving a file's page on a USB drive.",
+    "Fixed episode pictures not loading in the Classic layout.",
     "Fixed episodes ending minutes early, and the sound drifting after a seek.",
+    "Fixed posters going blank after watching a video.",
     "Fixed seeking jumping to the next episode or running out of sync.",
     "Fixed stray dots and dashes beside subtitles.",
     "Fixed subtitles flickering, hiding behind the picture or not showing.",
@@ -508,6 +510,7 @@ const char *const i18n_keys[748] = {
     "Searching for \"%s\"...",
     "Searching: %.60s",
     "Seasons",
+    "Seasons and songs without a picture show the series or album art.",
     "Section",
     "Seek",
     "Select",
@@ -762,7 +765,7 @@ const char *const i18n_keys[748] = {
     "\342\200\271  Back to Specials",
 };
 
-static const char *const i18n_text_ja[748] = {
+static const char *const i18n_text_ja[751] = {
     "  %s  %s \347\251\272\343\201\215",
     "  \357\274\210\343\201\276\343\201\240\343\203\207\343\202\263\343\203\274\343\203\211\343\201\247\343\201\215\343\201\276\343\201\233\343\202\223\357\274\211",
     "%.1f MB",
@@ -999,7 +1002,9 @@ static const char *const i18n_text_ja[748] = {
     "\346\226\260\343\201\227\343\201\204Jellyfin\343\202\265\343\203\274\343\203\220\343\203\274\343\201\247480p\343\201\214\345\206\215\347\224\237\343\201\247\343\201\215\343\201\252\343\201\204\345\225\217\351\241\214\343\202\222\344\277\256\346\255\243\343\201\227\343\201\276\343\201\227\343\201\237\343\200\202",
     "\347\240\264\346\220\215\343\201\227\343\201\237\343\203\225\343\202\241\343\202\244\343\203\253\343\201\247\343\201\256FLAC\343\203\207\343\202\263\343\203\274\343\203\211\343\201\256\344\270\215\345\205\267\345\220\210\343\202\222\344\277\256\346\255\243\343\201\227\343\201\276\343\201\227\343\201\237\343\200\202",
     "USB\343\203\211\343\203\251\343\202\244\343\203\226\343\201\256\343\203\225\343\202\241\343\202\244\343\203\253\347\224\273\351\235\242\343\201\213\343\202\211\346\210\273\343\202\213\343\201\250\343\201\215\343\201\256\343\203\225\343\203\252\343\203\274\343\202\272\343\202\222\344\277\256\346\255\243\343\201\227\343\201\276\343\201\227\343\201\237\343\200\202",
+    "\343\202\257\343\203\251\343\202\267\343\203\203\343\202\257\343\203\254\343\202\244\343\202\242\343\202\246\343\203\210\343\201\247\343\202\250\343\203\224\343\202\275\343\203\274\343\203\211\343\201\256\347\224\273\345\203\217\343\201\214\350\252\255\343\201\277\350\276\274\343\201\276\343\202\214\343\201\252\343\201\204\345\225\217\351\241\214\343\202\222\344\277\256\346\255\243\343\201\227\343\201\276\343\201\227\343\201\237\343\200\202",
     "\343\202\250\343\203\224\343\202\275\343\203\274\343\203\211\343\201\214\346\225\260\345\210\206\346\227\251\343\201\217\347\265\202\343\202\217\343\202\213\345\225\217\351\241\214\343\201\250\343\200\201\343\202\267\343\203\274\343\202\257\345\276\214\343\201\256\351\237\263\343\201\232\343\202\214\343\202\222\344\277\256\346\255\243\343\201\227\343\201\276\343\201\227\343\201\237\343\200\202",
+    "\345\213\225\347\224\273\343\202\222\350\246\213\343\201\237\345\276\214\343\201\253\343\203\235\343\202\271\343\202\277\343\203\274\343\201\214\350\241\250\347\244\272\343\201\225\343\202\214\343\201\252\343\201\217\343\201\252\343\202\213\345\225\217\351\241\214\343\202\222\344\277\256\346\255\243\343\201\227\343\201\276\343\201\227\343\201\237\343\200\202",
     "\343\202\267\343\203\274\343\202\257\346\231\202\343\201\253\346\254\241\343\201\256\343\202\250\343\203\224\343\202\275\343\203\274\343\203\211\343\201\270\351\243\233\343\201\266\345\225\217\351\241\214\343\201\250\343\200\201\351\237\263\343\201\232\343\202\214\343\202\222\344\277\256\346\255\243\343\201\227\343\201\276\343\201\227\343\201\237\343\200\202",
     "\345\255\227\345\271\225\343\201\256\346\250\252\343\201\253\347\202\271\343\202\204\347\267\232\343\201\214\346\256\213\343\202\213\345\225\217\351\241\214\343\202\222\344\277\256\346\255\243\343\201\227\343\201\276\343\201\227\343\201\237\343\200\202",
     "\345\255\227\345\271\225\343\201\256\343\201\241\343\202\211\343\201\244\343\201\215\343\200\201\346\230\240\345\203\217\343\201\256\345\276\214\343\202\215\343\201\253\351\232\240\343\202\214\343\202\213\343\200\201\350\241\250\347\244\272\343\201\225\343\202\214\343\201\252\343\201\204\345\225\217\351\241\214\343\202\222\344\277\256\346\255\243\343\201\227\343\201\276\343\201\227\343\201\237\343\200\202",
@@ -1259,6 +1264,7 @@ static const char *const i18n_text_ja[748] = {
     "\343\200\214%s\343\200\215\343\202\222\346\244\234\347\264\242\344\270\255...",
     "\346\244\234\347\264\242\344\270\255\357\274\232%.60s",
     "\343\202\267\343\203\274\343\202\272\343\203\263",
+    "\347\224\273\345\203\217\343\201\256\343\201\252\343\201\204\343\202\267\343\203\274\343\202\272\343\203\263\343\202\204\346\233\262\343\201\253\343\201\257\343\200\201\343\202\267\343\203\252\343\203\274\343\202\272\343\202\204\343\202\242\343\203\253\343\203\220\343\203\240\343\201\256\347\224\273\345\203\217\343\202\222\350\241\250\347\244\272\343\201\227\343\201\276\343\201\231\343\200\202",
     "\351\240\205\347\233\256",
     "\343\202\267\343\203\274\343\202\257",
     "\351\201\270\346\212\236",
@@ -1513,7 +1519,7 @@ static const char *const i18n_text_ja[748] = {
     "\342\200\271  \343\202\271\343\203\232\343\202\267\343\203\243\343\203\253\343\201\253\346\210\273\343\202\213",
 };
 
-static const char *const i18n_text_pt_BR[748] = {
+static const char *const i18n_text_pt_BR[751] = {
     "  %s  %s livres",
     "  (ainda n\303\243o pode ser decodificado)",
     "%.1f MB",
@@ -1750,7 +1756,9 @@ static const char *const i18n_text_pt_BR[748] = {
     "Corrigido o 480p que n\303\243o tocava em servidores Jellyfin recentes.",
     "Corrigido um erro de decodifica\303\247\303\243o FLAC com arquivos danificados.",
     "Corrigido um travamento ao sair da p\303\241gina de um arquivo no USB.",
+    "Corrigidas as imagens de epis\303\263dios que n\303\243o carregavam no layout Cl\303\241ssico.",
     "Corrigido: epis\303\263dios terminando minutos antes e o som dessincronizando ap\303\263s avan\303\247ar.",
+    "Corrigidos p\303\264steres que ficavam em branco depois de assistir a um v\303\255deo.",
     "Corrigido o avan\303\247o que pulava para o pr\303\263ximo epis\303\263dio ou dessincronizava.",
     "Corrigidos pontos e tra\303\247os soltos ao lado das legendas.",
     "Corrigidas legendas que piscavam, ficavam atr\303\241s da imagem ou sumiam.",
@@ -2010,6 +2018,7 @@ static const char *const i18n_text_pt_BR[748] = {
     "Pesquisando \"%s\"...",
     "Pesquisando: %.60s",
     "Temporadas",
+    "Temporadas e m\303\272sicas sem imagem mostram a arte da s\303\251rie ou do \303\241lbum.",
     "Se\303\247\303\243o",
     "Avan\303\247ar / voltar",
     "Selecionar",
@@ -2264,7 +2273,7 @@ static const char *const i18n_text_pt_BR[748] = {
     "\342\200\271  Voltar aos especiais",
 };
 
-static const char *const i18n_text_de[748] = {
+static const char *const i18n_text_de[751] = {
     "  %s  %s frei",
     "  (kann noch nicht decodiert werden)",
     "%.1f MB",
@@ -2501,7 +2510,9 @@ static const char *const i18n_text_de[748] = {
     "480p spielt auf neueren Jellyfin-Servern wieder ab.",
     "Ein FLAC-Dekodierfehler bei besch\303\244digten Dateien wurde behoben.",
     "Behoben: Einfrieren beim Verlassen der Dateiseite auf einem USB-Laufwerk.",
+    "Episodenbilder laden im klassischen Layout wieder.",
     "Behoben: Folgen endeten Minuten zu fr\303\274h, und der Ton lief nach dem Spulen davon.",
+    "Poster bleiben nach dem Ansehen eines Videos nicht mehr leer.",
     "Behoben: Spulen sprang zur n\303\244chsten Folge oder lief asynchron.",
     "Verirrte Punkte und Striche neben Untertiteln behoben.",
     "Flackernde, verdeckte oder fehlende Untertitel behoben.",
@@ -2761,6 +2772,7 @@ static const char *const i18n_text_de[748] = {
     "Suche nach \342\200\236%s\342\200\234...",
     "Suche: %.60s",
     "Staffeln",
+    "Staffeln und Titel ohne Bild zeigen das Bild der Serie oder des Albums.",
     "Bereich",
     "Spulen",
     "Ausw\303\244hlen",
@@ -3015,7 +3027,7 @@ static const char *const i18n_text_de[748] = {
     "\342\200\271  Zur\303\274ck zu Specials",
 };
 
-static const char *const i18n_text_fr[748] = {
+static const char *const i18n_text_fr[751] = {
     "  %s  %s libres",
     "  (ne peut pas encore \303\252tre d\303\251cod\303\251)",
     "%.1f Mo",
@@ -3252,7 +3264,9 @@ static const char *const i18n_text_fr[748] = {
     "Correction du 480p qui ne se lisait pas sur les serveurs Jellyfin r\303\251cents.",
     "Correction d'un bug de d\303\251codage FLAC avec les fichiers endommag\303\251s.",
     "Corrig\303\251 : un blocage en quittant la page d\342\200\231un fichier sur un disque USB.",
+    "Correction des images d\342\200\231\303\251pisodes qui ne se chargeaient pas dans la disposition Classique.",
     "Corrig\303\251 : les \303\251pisodes s\342\200\231arr\303\252taient quelques minutes trop t\303\264t et le son se d\303\251calait apr\303\250s un saut.",
+    "Correction des affiches vides apr\303\250s la lecture d\342\200\231une vid\303\251o.",
     "Corrig\303\251 : l'avance rapide sautait \303\240 l'\303\251pisode suivant ou se d\303\251synchronisait.",
     "Correction de points et tirets parasites \303\240 c\303\264t\303\251 des sous-titres.",
     "Correction des sous-titres qui clignotaient, passaient sous l\342\200\231image ou manquaient.",
@@ -3512,6 +3526,7 @@ static const char *const i18n_text_fr[748] = {
     "Recherche de \302\253 %s \302\273...",
     "Recherche : %.60s",
     "Saisons",
+    "Les saisons et morceaux sans image affichent celle de la s\303\251rie ou de l\342\200\231album.",
     "Section",
     "Avancer / reculer",
     "S\303\251lectionner",
@@ -3766,7 +3781,7 @@ static const char *const i18n_text_fr[748] = {
     "\342\200\271  Retour aux sp\303\251ciaux",
 };
 
-static const char *const i18n_text_es[748] = {
+static const char *const i18n_text_es[751] = {
     "  %s  %s libres",
     "  (a\303\272n no se puede decodificar)",
     "%.1f MB",
@@ -4003,7 +4018,9 @@ static const char *const i18n_text_es[748] = {
     "Corregido el 480p que no se reproduc\303\255a en servidores Jellyfin recientes.",
     "Corregido un error de decodificaci\303\263n FLAC con archivos da\303\261ados.",
     "Corregido un bloqueo al salir de la p\303\241gina de un archivo en USB.",
+    "Corregidas las im\303\241genes de episodios que no cargaban en el dise\303\261o Cl\303\241sico.",
     "Corregido: los episodios terminaban minutos antes y el sonido se desfasaba tras avanzar.",
+    "Corregidos los p\303\263steres que quedaban en blanco tras ver un v\303\255deo.",
     "Corregido: avanzar saltaba al siguiente episodio o se desincronizaba.",
     "Corregidos puntos y rayas sueltos junto a los subt\303\255tulos.",
     "Corregidos subt\303\255tulos que parpadeaban, quedaban tras la imagen o no sal\303\255an.",
@@ -4263,6 +4280,7 @@ static const char *const i18n_text_es[748] = {
     "Buscando \302\253%s\302\273...",
     "Buscando: %.60s",
     "Temporadas",
+    "Las temporadas y canciones sin imagen muestran la de la serie o el \303\241lbum.",
     "Secci\303\263n",
     "Avanzar / retroceder",
     "Seleccionar",

@@ -25,6 +25,7 @@
 #include <stdio.h>
 #include <unistd.h>
 #include <malloc.h>
+#include <math.h>
 
 #include <ppu-types.h>
 #include <sys/thread.h>
@@ -779,6 +780,15 @@ void thumb_request(const char *item_id, int w, int h, ThumbImg img) {
     d_req++;
     if ((size_t)w * (size_t)h > s_max_px) {
         d_size_drop++;
+        // Once per new size: who asked for more than a slot holds.  The
+        // caller's address maps to a function with the ELF's symbols.
+        static int s_drop_w = 0, s_drop_h = 0;
+        if (w != s_drop_w || h != s_drop_h) {
+            s_drop_w = w; s_drop_h = h;
+            glogf("SIZE DROP %s %dx%d (%u px > %u) from=%p", item_id, w, h,
+                  (unsigned)((size_t)w * h), (unsigned)s_max_px,
+                  __builtin_return_address(0));
+        }
         return;
     }
     lock_acquire();
@@ -805,6 +815,21 @@ int thumb_max_square(void) {
     int e = 1;
     while ((size_t)(e + 1) * (size_t)(e + 1) <= s_max_px) e++;
     return e;
+}
+
+void thumb_fit(int w, int h, int *sw, int *sh) {
+    *sw = w; *sh = h;
+    if (w <= 0 || h <= 0 || !s_max_px || (size_t)w * (size_t)h <= s_max_px) return;
+    // Shrink both sides by the same factor, then trim a pixel at a time in
+    // case rounding left it a hair over.
+    const float k = sqrtf((float)s_max_px / ((float)w * (float)h));
+    int fw = (int)((float)w * k), fh = (int)((float)h * k);
+    if (fw < 1) fw = 1;
+    if (fh < 1) fh = 1;
+    while ((size_t)fw * (size_t)fh > s_max_px) {
+        if (fw * h > fh * w) fw--; else fh--;
+    }
+    *sw = fw; *sh = fh;
 }
 
 const Bitmap *thumb_get(const char *item_id, int w, int h, ThumbImg img) {
@@ -995,6 +1020,33 @@ void thumb_cache_tick(void) {
     u32 frame = s_frame, hold = s_fetch_hold;
     bool run = s_active;
     lock_release();
+
+    // A slot whose pixels could not be allocated at init (memory was short
+    // on the way back from a playback) is never handed out, so a screen with
+    // more cards than the working slots leaves the rest blank for the whole
+    // session.  Retry them here, one a pass, under the same headroom rule.
+    if (run && frame % 120 == 0) {
+        int missing = -1, n_missing = 0;
+        for (int i = 0; i < THUMB_CACHE_SIZE; i++)
+            if (!s_slots[i].bmp.pixels) { if (missing < 0) missing = i; n_missing++; }
+        if (missing >= 0 &&
+            meminfo_avail_kb() + mallinfo().fordblks / 1024 >= THUMB_HEADROOM_KB + s_max_px * 4 / 1024) {
+            u32 *px = (u32 *)memalign(16, s_max_px * 4);
+            if (px) {
+                lock_acquire();
+                const bool still = s_active && !s_slots[missing].bmp.pixels;
+                if (still) s_slots[missing].bmp.pixels = px;
+                lock_release();
+                if (!still) free(px);
+                else {
+                    char b[80];
+                    snprintf(b, sizeof b, "thumb: slot %d allocated late (%d still missing)",
+                             missing, n_missing - 1);
+                    plog(b);
+                }
+            }
+        }
+    }
 
     // Once-per-second heartbeat: the whole cache state on one line, plus the
     // per-second event counters, then reset them.  This is the line that

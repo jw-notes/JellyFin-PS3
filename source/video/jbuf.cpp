@@ -35,6 +35,14 @@ static volatile int s_jb_n = 0;
 static u32 s_jbuf_slot_bytes = 0;     // capacity of each cached slot
 static int s_jb_cap = JBUF_SD_SLOTS;  // active ring capacity (set by jbuf_reserve)
 
+// Bytes held by each cached slot, and the most the cache may hold in all.
+// The budget is the largest total a full (re)grab has taken, so a play whose
+// frames are smaller than the cached slots reuses them instead of adding new
+// ones on top: 8 x 3.13 MB (1080p) topped up to 24 for a 1 MB frame kept
+// ~16 MB more for the rest of the session, which the poster cache needed.
+static u32 s_jbuf_size[JBUF_MAX_SLOTS] = {};
+static u32 s_jbuf_budget = 0;         // 0 = nothing reserved yet: no limit
+
 // Active ring capacity: fewer slots for 1080p so the big frames fit.  The ring
 // modulus/full-checks below all use this, so slots >= s_jb_cap are never
 // touched even though the static arrays are always JBUF_MAX_SLOTS long.
@@ -83,19 +91,37 @@ bool jbuf_reserve(u32 fw, u32 fh) {
     // From the size about to be reserved, not from any toggle — see
     // jbuf_cap_for_bytes.
     int cap  = jbuf_cap_for_bytes(need);
-    s_jb_cap = cap;
 
-    // Drop any slots beyond the active capacity (saves RAM at 1080p).
-    for (int i = cap; i < JBUF_MAX_SLOTS; i++) {
-        if (s_jbuf_data[i]) { free(s_jbuf_data[i]); s_jbuf_data[i] = NULL; }
-    }
     // If the cached slots are too small for this frame size, they must all be
     // re-grabbed at the new size.
     if (s_jbuf_slot_bytes < need) {
         for (int i = 0; i < JBUF_MAX_SLOTS; i++) {
             if (s_jbuf_data[i]) { free(s_jbuf_data[i]); s_jbuf_data[i] = NULL; }
+            s_jbuf_size[i] = 0;
         }
         s_jbuf_slot_bytes = 0;
+    }
+
+    // Slots are always a prefix (every failure path frees all of them).
+    int have = 0;
+    u64 held = 0;
+    while (have < JBUF_MAX_SLOTS && s_jbuf_data[have]) held += s_jbuf_size[have++];
+
+    // Topping up cached slots: only as many new ones as fit in the budget.
+    // The cached slots are all >= need, so the ring still works with fewer of
+    // them (the 1080p path runs on 8).
+    const int want = cap;
+    if (have > 0 && have < cap && s_jbuf_budget) {
+        const u64 room  = held < s_jbuf_budget ? s_jbuf_budget - held : 0;
+        const int extra = (int)(room / need);
+        if (have + extra < cap) cap = have + extra;
+    }
+    s_jb_cap = cap;
+
+    // Drop any slots beyond the active capacity (saves RAM at 1080p).
+    for (int i = cap; i < JBUF_MAX_SLOTS; i++) {
+        if (s_jbuf_data[i]) { free(s_jbuf_data[i]); s_jbuf_data[i] = NULL; }
+        s_jbuf_size[i] = 0;
     }
     // Ensure every active slot is allocated (>= need bytes).
     for (int i = 0; i < cap; i++) {
@@ -106,12 +132,28 @@ bool jbuf_reserve(u32 fw, u32 fh) {
             snprintf(buf, sizeof(buf), "jbuf_reserve: slot %d of %d FAILED (%u KB)",
                      i, cap, need / 1024);
             plog(buf);
-            for (int j = 0; j < i; j++) { free(s_jbuf_data[j]); s_jbuf_data[j] = NULL; }
+            for (int j = 0; j < i; j++) {
+                free(s_jbuf_data[j]); s_jbuf_data[j] = NULL; s_jbuf_size[j] = 0;
+            }
             s_jbuf_slot_bytes = 0;
             return false;
         }
+        s_jbuf_size[i] = need;
     }
-    s_jbuf_slot_bytes = need;
+    // Slots may now differ in size; the smallest is what every one can hold.
+    u32 smallest = 0;
+    u64 total = 0;
+    for (int i = 0; i < cap; i++) {
+        total += s_jbuf_size[i];
+        if (!smallest || s_jbuf_size[i] < smallest) smallest = s_jbuf_size[i];
+    }
+    s_jbuf_slot_bytes = smallest;
+    if (total > s_jbuf_budget) s_jbuf_budget = (u32)total;
+
+    char buf[112];
+    snprintf(buf, sizeof(buf), "jbuf_reserve: %d of %d slots, frame %u KB, held %u KB (budget %u KB)",
+             cap, want, need / 1024, (unsigned)(total / 1024), s_jbuf_budget / 1024);
+    plog(buf);
     return true;
 }
 
@@ -206,6 +248,7 @@ static void jbuf_swap(int a, int b) {
     u64 p = s_jbuf_pts[a];  s_jbuf_pts[a]  = s_jbuf_pts[b];  s_jbuf_pts[b]  = p;
     s64 u = s_jbuf_dur[a];  s_jbuf_dur[a]  = s_jbuf_dur[b];  s_jbuf_dur[b]  = u;
     u32 q = s_jbuf_seq[a];  s_jbuf_seq[a]  = s_jbuf_seq[b];  s_jbuf_seq[b]  = q;
+    u32 z = s_jbuf_size[a]; s_jbuf_size[a] = s_jbuf_size[b]; s_jbuf_size[b] = z;
 }
 
 // VDEC hands pictures out in DECODE order when the stream uses a B-frame

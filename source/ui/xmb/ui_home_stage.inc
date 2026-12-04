@@ -115,7 +115,7 @@ static const char *q_img_id(int r, int c) {
     const XMBItem *it = &s_rows[r].items[c];
     if (strcmp(it->type, "Episode") == 0 && s_extra[r][c].series_id[0])
         return s_extra[r][c].series_id;
-    return it->id;
+    return xmb_item_art(it);
 }
 
 static void q_src(int r, int *w, int *h) {

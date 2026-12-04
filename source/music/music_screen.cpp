@@ -1492,7 +1492,7 @@ void music_screen_open_songs(const XMBItem *items, int count, int start_idx) {
         snprintf(t->name,   sizeof(t->name),   "%s", items[i].name);
         snprintf(t->artist, sizeof(t->artist), "%s", items[i].artist);
         snprintf(t->art_id, sizeof(t->art_id), "%s",
-                 items[i].album_id[0] ? items[i].album_id : items[i].id);
+                 items[i].art_id[0] ? items[i].art_id : items[i].id);
         t->duration_secs = items[i].dur_secs;
     }
     MusicCtx ctx;

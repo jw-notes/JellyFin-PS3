@@ -33,6 +33,8 @@ static char focus_id[64];
 void depth_note_focus_rect(int x, int y, int w, int h) {
     ++focus_notes; focus_x = x; focus_y = y; focus_w = w; focus_h = h;
 }
+// A cache whose slots hold any card: the fetch size is the card's own.
+void thumb_fit(int w, int h, int *sw, int *sh) { *sw = w; *sh = h; }
 void depth_note_focus_card(const char *id, int w, int h, ThumbImg img) {
     assert(w == focus_w && h == focus_h);
     snprintf(focus_id, sizeof focus_id, "%s", id); focus_img = img;

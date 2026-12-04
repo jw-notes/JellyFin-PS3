@@ -367,6 +367,24 @@ static bool s_grid_gpu_placeholders = false;
 // The 2,489 us that bucket used to carry was the tab-bar divider; see
 // wave_draw_divider_gpu().
 
+// Which image a grid card shows, for every pass that asks for it (GPU draw,
+// CPU draw, prefetch): they must agree, or each card holds two cache slots
+// and the one fetched for the CPU is never seen.  A landscape card uses the
+// item's wide Thumb when it has one; anything else its Primary, or the
+// stand-in's (album, series) when the server lists none of its own.
+static bool grid_music(const XMBItem *it) {
+    const char *ty = it->type;
+    return strcmp(ty, "MusicAlbum")  == 0 || strcmp(ty, "Audio")      == 0 ||
+           strcmp(ty, "MusicArtist") == 0 || strcmp(ty, "MusicGenre") == 0 ||
+           strcmp(ty, "Playlist")    == 0;
+}
+static const char *grid_card_art(const GridGeom *gg, const XMBItem *it, bool music,
+                                 ThumbImg *img) {
+    if (!gg->portrait && !music && it->has_thumb) { *img = THUMB_IMG_THUMB; return it->id; }
+    *img = THUMB_IMG_PRIMARY;
+    return xmb_item_art(it);
+}
+
 void xmb_draw_card(const char *item_id, int cx, int cy, int card_w, int card_h,
                    u8 progress_pct, bool selected, const char *tile_name,
                    ThumbImg img) {
@@ -494,25 +512,27 @@ void xmb_grid_gpu(const GridGeom *gg, const XMBItem *items, int count,
                      strcmp(ty, "Audio")       == 0 ||
                      strcmp(ty, "MusicArtist") == 0 ||
                      strcmp(ty, "Playlist")    == 0;
-        ThumbImg img = (!gg->portrait && !music && items[idx].has_thumb)
-                     ? THUMB_IMG_THUMB : THUMB_IMG_PRIMARY;
+        ThumbImg img;
+        const char *art = grid_card_art(gg, &items[idx], music, &img);
         const int cw = gg->card_w, ch = gg->card_h;
+        int sw, sh;
+        thumb_fit(cw, ch, &sw, &sh);
         u32 off = 0, pitch = 0;
-        if (thumb_gpu_texture(items[idx].id, cw, ch, &off, &pitch, img)) {
+        if (thumb_gpu_texture(art, sw, sh, &off, &pitch, img)) {
             // A poster that has just arrived fades in over its placeholder.
-            const float fade = thumb_fade_in(items[idx].id, cw, ch, img);
+            const float fade = thumb_fade_in(art, sw, sh, img);
             if (fade < 1.0f) {
                 ui_rect_gpu_draw(cx, cy, cw, ch, XMB_THUMB_DIM, 255);
-                ui_card_gpu_draw_ex(off, (u32)cw, (u32)ch, pitch, cx, cy, cw, ch,
+                ui_card_gpu_draw_ex(off, (u32)sw, (u32)sh, pitch, cx, cy, cw, ch,
                                     0.0f, 1.0f, (u8)(fade * 255.0f + 0.5f));
             } else {
-                ui_card_gpu_draw(off, (u32)cw, (u32)ch, pitch, cx, cy, cw, ch);
+                ui_card_gpu_draw_scaled(off, (u32)sw, (u32)sh, pitch, cx, cy, cw, ch);
             }
         } else if (!music) {
             // Still loading: the placeholder, and the shimmer unless the fetch
             // failed.  xmb_grid_cpu then draws only its glyph.
             ui_rect_gpu_draw(cx, cy, cw, ch, XMB_THUMB_DIM, 255);
-            if (!thumb_failed(items[idx].id, img))
+            if (!thumb_failed(art, img))
                 depth_shimmer_gpu(cx, cy, cw, ch, 1.0f);
         }
         if (idx == sel) { // Classic keeps Home's simple ring; XMB keeps its depth bands.
@@ -542,9 +562,13 @@ void xmb_grid_cpu(const GridGeom *gg, const XMBItem *items, int count,
                      strcmp(ty, "MusicArtist") == 0 ||
                      strcmp(ty, "MusicGenre")  == 0 ||
                      strcmp(ty, "Playlist")    == 0;
-        xmb_draw_card(items[idx].id, cx, cy, gg->card_w, gg->card_h,
-                      items[idx].progress_pct, idx == sel,
-                      music ? items[idx].name : NULL);
+        ThumbImg img;
+        const char *art = grid_card_art(gg, &items[idx], music, &img);
+        int sw, sh;
+        thumb_fit(gg->card_w, gg->card_h, &sw, &sh);
+        xmb_draw_card_src(art, sw, sh, cx, cy, gg->card_w, gg->card_h,
+                          items[idx].progress_pct, idx == sel,
+                          music ? items[idx].name : NULL, img);
     }
     s_grid_gpu_placeholders = false;
 
@@ -554,7 +578,11 @@ void xmb_grid_cpu(const GridGeom *gg, const XMBItem *items, int count,
     for (int i = 0; i < gg->vis; i++) {
         int idx = scroll + gg->vis + i;
         if (idx >= count) break;
-        thumb_request(items[idx].id, gg->card_w, gg->card_h);
+        ThumbImg img;
+        const char *art = grid_card_art(gg, &items[idx], grid_music(&items[idx]), &img);
+        int sw, sh;
+        thumb_fit(gg->card_w, gg->card_h, &sw, &sh);
+        thumb_request(art, sw, sh, img);
     }
     // And the row above, so scrolling back up does not blank either.  The
     // cache drops a request it has no free slot for, so this never evicts
@@ -562,7 +590,11 @@ void xmb_grid_cpu(const GridGeom *gg, const XMBItem *items, int count,
     for (int i = 0; i < gg->cols; i++) {
         int idx = scroll - gg->cols + i;
         if (idx < 0) continue;
-        thumb_request(items[idx].id, gg->card_w, gg->card_h);
+        ThumbImg img;
+        const char *art = grid_card_art(gg, &items[idx], grid_music(&items[idx]), &img);
+        int sw, sh;
+        thumb_fit(gg->card_w, gg->card_h, &sw, &sh);
+        thumb_request(art, sw, sh, img);
     }
 }
 

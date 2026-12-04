@@ -34,7 +34,9 @@ typedef struct {
     char name[128];
     char type[32];
     char artist[64];        // AlbumArtist / Artists[0] (music items only)
-    char album_id[64];      // AlbumId (Audio items — art + context lookups)
+    // The item whose Primary image stands in for this one's: AlbumId for a
+    // track, SeriesId for a season or episode.  "" when there is none.
+    char art_id[64];
     char year_str[8];       // "2014"
     char duration_str[16];  // "2h 49m" / "13 Tracks" / "3:36"
     char genre[32];         // "Sci-Fi"
@@ -44,7 +46,14 @@ typedef struct {
     u8   progress_pct;      // 0-100 watched percentage (thumbnail bar)
     u8   has_thumb;         // ImageTags carries a "Thumb" (wide) image
     u8   played;            // UserData.Played: watched through
+    u8   no_primary;        // ImageTags came back without a "Primary" (fits the struct's padding)
 } XMBItem;
+
+// The id whose Primary image a card shows: the item's own, or art_id when the
+// server listed no Primary for it (asking for it would only 404).
+static inline const char *xmb_item_art(const XMBItem *it) {
+    return (it->no_primary && it->art_id[0]) ? it->art_id : it->id;
+}
 
 // Defined in main.cpp; every input loop reads this.
 extern u32 running;

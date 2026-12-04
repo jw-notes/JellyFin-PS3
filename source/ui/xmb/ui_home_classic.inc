@@ -339,6 +339,7 @@ static bool ccard(const CRow *r, int c, const char **id, ThumbImg *img, int *sw,
         // still is already wide.
         if (it->has_thumb) *img = THUMB_IMG_THUMB;
         else if (strcmp(it->type, "Episode") != 0) *id = q_img_id(r->src, c);
+        else *id = xmb_item_art(it);      // the series poster when it has no still
     } else {
         *id = q_img_id(r->src, c);
     }

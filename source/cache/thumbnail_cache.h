@@ -92,6 +92,13 @@ bool thumb_failed(const char *item_id, ThumbImg img = THUMB_IMG_PRIMARY);
 // larger on-screen art must request at this cap and upscale when blitting.
 int thumb_max_square(void);
 
+// The size to fetch a w x h card at: w x h itself when a slot holds it, else
+// the same shape scaled down until it fits, for the caller to draw stretched
+// back to w x h.  A Classic episode card (496x279 at 1080p) is bigger than
+// the slots, which are sized for the default layout's cards, and was dropped
+// outright -- every episode stayed a placeholder.
+void thumb_fit(int w, int h, int *sw, int *sh);
+
 // After a long-running screen of its own (the music player): check every
 // cached image against the stamps taken when it was written, log how many
 // changed, and empty the cache so what is on screen next is fetched fresh.

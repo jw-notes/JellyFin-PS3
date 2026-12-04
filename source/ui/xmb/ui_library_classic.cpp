@@ -84,7 +84,9 @@ void xmb_classic_grid_focus(const GridGeom *gg, const XMBItem *items,
     const ThumbImg img = !gg->portrait && !music && it->has_thumb ? THUMB_IMG_THUMB : THUMB_IMG_PRIMARY;
     depth_note_focus_rect(gg->x0 + (rel % gg->cols) * (gg->card_w + XMB_CARD_GAP_X),
                           y0 + (rel / gg->cols) * gg->stride, gg->card_w, gg->card_h);
-    depth_note_focus_card(it->id, gg->card_w, gg->card_h, img);
+    int sw, sh;
+    thumb_fit(gg->card_w, gg->card_h, &sw, &sh);
+    depth_note_focus_card(img == THUMB_IMG_THUMB ? it->id : xmb_item_art(it), sw, sh, img);
 }
 
 void xmb_classic_library_heading(int tab) {

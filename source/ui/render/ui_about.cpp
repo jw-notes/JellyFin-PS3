@@ -24,6 +24,10 @@ struct Line { Kind kind; const char *a; const char *b; };   // b: right column (
 // Updates: the last releases, newest first, from CHANGELOG.md in short.
 // Add the new release at the top with each one.
 const Line k_updates[] = {
+    { K_VER,  "3.6.6", NULL },
+    { K_ITEM, TRN("Fixed episode pictures not loading in the Classic layout."), NULL },
+    { K_ITEM, TRN("Fixed posters going blank after watching a video."), NULL },
+    { K_ITEM, TRN("Seasons and songs without a picture show the series or album art."), NULL },
     { K_VER,  "3.6.5", NULL },
     { K_ITEM, TRN("Long subtitles wrap onto a second row instead of running off the screen."), NULL },
     { K_VER,  "3.6.4", NULL },
