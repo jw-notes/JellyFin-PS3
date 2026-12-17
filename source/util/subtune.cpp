@@ -9,10 +9,12 @@
 
 #define SUBSIZE_FILE "jellyfin_subsize.txt"
 #define SUBPOS_FILE  "jellyfin_subpos.txt"
+#define ASSBURN_FILE "jellyfin_assburn.txt"
 
 static int s_size  = SUBSIZE_DEFAULT;
 static int s_pos   = SUBPOS_DEFAULT;
 static int s_delay = 0;
+static int s_ass_burn = 0;
 
 int subtune_size(void) { return s_size; }
 int subtune_pos(void)  { return s_pos; }
@@ -59,10 +61,14 @@ static int wrap(int v, int dir, int count) {
 void subtune_size_step(int dir) { s_size = wrap(s_size, dir, SUBSIZE_COUNT); save_int(SUBSIZE_FILE, s_size); }
 void subtune_pos_step(int dir)  { s_pos  = wrap(s_pos,  dir, SUBPOS_COUNT);  save_int(SUBPOS_FILE,  s_pos); }
 
-// Missing files: the sizes and place subtitles have always had.
+bool subtune_ass_burn(void)        { return s_ass_burn != 0; }
+void subtune_ass_burn_toggle(void) { s_ass_burn = !s_ass_burn; save_int(ASSBURN_FILE, s_ass_burn); }
+
+// Missing files: the sizes and place subtitles have always had, drawn here.
 void subtune_load(void) {
     s_size = load_int(SUBSIZE_FILE, SUBSIZE_COUNT, SUBSIZE_DEFAULT);
     s_pos  = load_int(SUBPOS_FILE,  SUBPOS_COUNT,  SUBPOS_DEFAULT);
+    s_ass_burn = load_int(ASSBURN_FILE, 2, 0);
 }
 
 int  subtune_delay_ms(void)      { return s_delay; }

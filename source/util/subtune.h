@@ -2,7 +2,7 @@
 // GPL-3.0-or-later, with the attribution terms in NOTICE.
 #pragma once
 // -------------------------------------------------------------------------
-//  Subtitle size, position and delay
+//  Subtitle size, position and delay, and who draws ASS
 // -------------------------------------------------------------------------
 //  Size and position are settings, kept with the typeface and colour: they
 //  suit a TV and a sofa, not a film.  The delay belongs to the file being
@@ -13,9 +13,15 @@
 //  Size and position apply to text subtitles: a PGS bitmap is drawn where and
 //  how big its disc authored it.  The delay applies to both.
 //
+//  ASS burn-in (off by default) has the server draw ASS / SSA tracks into the
+//  video, with their fonts, styling and placed signs; the console only draws
+//  their words.  It costs a transcode, and size, position and delay do not
+//  apply to a track that is part of the picture.
+//
 //  The geometry and the delay arithmetic below are pure and host-tested
 //  (tests/test_subtune.c); subtune.cpp keeps the state and the files.
 
+#include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
 
@@ -109,6 +115,9 @@ void        subtune_size_step(int dir);     // saved
 void        subtune_pos_step(int dir);      // saved
 const char *subtune_size_label(void);       // TRN(): pass through tr()
 const char *subtune_pos_label(void);
+
+bool        subtune_ass_burn(void);
+void        subtune_ass_burn_toggle(void);  // saved
 
 int         subtune_delay_ms(void);
 void        subtune_delay_set(int ms);      // not saved

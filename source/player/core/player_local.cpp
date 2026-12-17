@@ -441,6 +441,12 @@ bool player_direct_try(const JFItem *item, u32 resume_secs, const char *media_so
         plog("direct: no playback info");
         return false;
     }
+    // The original file has no server in between to burn a track in.
+    for (int i = 0; i < source.tracks.n_subs; i++) {
+        if (!player_sub_wants_burn(&source.tracks.subs[i])) continue;
+        plog("direct: through the server instead: ASS subtitles are burned in");
+        return false;
+    }
     char enc[288];
     url_encode_query(source.id, enc, sizeof enc);
     char url[768];

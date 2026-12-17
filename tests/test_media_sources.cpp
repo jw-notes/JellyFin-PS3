@@ -71,6 +71,15 @@ int main(int argc, char **argv) {
     assert(!jf_sub_is_pgs(NULL));
     assert(!jf_sub_is_pgs(""));
 
+    // ASS/SSA: what Burn In ASS Subtitles applies to, and still text without it.
+    assert(jf_sub_is_ass("ass") && jf_sub_is_ass("SSA"));
+    assert(jf_sub_is_text("ass") && jf_sub_is_text("ssa"));
+    assert(!jf_sub_is_ass("subrip"));
+    assert(!jf_sub_is_ass("pgssub"));
+    assert(!jf_sub_is_ass("dvdsub"));
+    assert(!jf_sub_is_ass(NULL));
+    assert(!jf_sub_is_ass(""));
+
     // ---- start track: the console's language (2026-10-17, Avatar) ----------
     // Russian remux: nine Russian tracks, the first flagged default, then the
     // English ones at 10 and 11 -- past the old 8-track cap.

@@ -153,7 +153,10 @@ All taken on a real PS3 at 1920×1080. More in the
   (see [Surround sound](#surround-sound)).
 - **Subtitles rendered by the console** (PGS and text) in 3 fonts and 3 colours,
   4 sizes and 5 heights (Settings → Subtitles), so turning them on no longer
-  means a server-side burn-in. **Subtitle Delay** in **Options** moves badly
+  means a server-side burn-in. For anime with styled ASS/SSA subtitles, **Burn In
+  ASS Subtitles** (Settings → Subtitles, off by default) has the server draw them
+  into the video with their own fonts, styling and placed signs; see
+  [below](#audio--burned-in-subtitles) for what that costs. **Subtitle Delay** in **Options** moves badly
   timed subtitles earlier or later while you watch. Chinese, Japanese,
   Korean, Hebrew, Arabic and Persian text included, right to left where it reads that way.
 - **Chapters**: marked on the progress bar, named beside the time while you
@@ -593,9 +596,15 @@ changes.
 
 ### Audio & burned-in subtitles
 
-Subtitles are normally rendered on the console (PGS and text). Only when a track
-cannot be fetched does the app fall back to asking the server to burn it in, and
-that flips the server to `SubtitleMethod=Encode`, which
+Subtitles are normally rendered on the console (PGS and text). The app asks the
+server to burn a track in only when it can't fetch or draw it, or when it is
+ASS/SSA and **Burn In ASS Subtitles** is on. With that setting on, picking an ASS
+track restarts the stream where you are, the video is re-encoded while it shows, and
+the console's subtitle font, colour, size, position and delay don't apply to it.
+Videos with ASS tracks also skip **Direct Play**. Downloads and files on a drive
+still have ASS drawn by the console.
+
+Burning in flips the server to `SubtitleMethod=Encode`, which
 front-loads several seconds of audio while the subtitle-burning encoder warms up. A
 256-slot PES queue holds that burst compressed and the decoder back-pressures on the
 PCM highwater, so nothing gets dropped and playback stays in sync. It used to skip

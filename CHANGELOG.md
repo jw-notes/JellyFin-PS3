@@ -10,6 +10,18 @@ public: it froze on the Home screen on real hardware, ran out of memory at
 1080p, and had sign-in and update-check bugs (see 3.3.0 below). vortigauntlet's own release notes for 3.2.3
 and earlier are kept at the end, as he wrote them.
 
+## 3.6.7
+
+- **Burn In ASS Subtitles** ([#15](https://github.com/jw-notes/JellyFin-PS3/issues/15)). A new
+  switch in Settings → Subtitles, off by default, has the server draw ASS/SSA subtitles into the
+  video with their own fonts, styling and placed signs, which the PS3 leaves out when it draws them
+  itself. The server re-encodes the video while one is on, so it takes longer to start, and the
+  app's subtitle font, colour, size, position and delay don't apply to it. Videos with ASS tracks
+  skip Direct Play while the switch is on; downloads and files on a drive are unchanged.
+- **Fixed: the old subtitles could stay after changing track.** Going from a track the server burns
+  in to one the PS3 draws left the burned-in words in the picture, and going the other way kept
+  drawing the old lines over the new ones.
+
 ## 3.6.6
 
 - **Fixed: episodes never loaded their pictures in the Classic layout.** Classic's episode cards

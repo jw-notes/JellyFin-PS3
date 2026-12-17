@@ -438,6 +438,12 @@ bool jf_sub_is_text(const char *codec)
     return false;
 }
 
+bool jf_sub_is_ass(const char *codec)
+{
+    if (!codec || !codec[0]) return false;
+    return ieq(codec, "ass") || ieq(codec, "ssa");
+}
+
 bool jf_sub_is_pgs(const char *codec)
 {
     if (!codec || !codec[0]) return false;

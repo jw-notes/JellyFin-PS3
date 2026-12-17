@@ -1102,7 +1102,8 @@ void show_player_run(const JFItem *item, u32 resume_secs,
     // (track_pref_note_sub), so this can never surprise them with a track
     // they never picked, and it never matches a bitmap track (track_pref_
     // find_sub requires jf_sub_is_text), so it can never trigger an
-    // unexpected transcode.
+    // unexpected transcode.  An ASS track with Burn In ASS Subtitles on is the
+    // expected one: it is left to the URL builder, with nothing to fetch.
     // Intro / credits markers, fetched off this thread (segments.h).
     if (!live) segments_start(item->id, ps.source.id);
 
@@ -1110,7 +1111,10 @@ void show_player_run(const JFItem *item, u32 resume_secs,
         int pref_sub = track_pref_find_sub(&ps.tracks);
         if (pref_sub >= 0) {
             const JFStream *st = &ps.tracks.subs[pref_sub];
-            if (subs_load(item->id, ps.source.id, st->index) > 0) {
+            if (player_sub_wants_burn(st)) {
+                ps.cur_sub     = pref_sub;
+                hud_set_cc_active(true);
+            } else if (subs_load(item->id, ps.source.id, st->index) > 0) {
                 ps.cur_sub     = pref_sub;
                 ps.sub_is_text = true;
                 hud_set_cc_active(true);

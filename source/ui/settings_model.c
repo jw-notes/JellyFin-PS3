@@ -69,6 +69,9 @@ static const setting_row k_rows[] = {
     { SET_SUB_POS,   SEC_SUBTITLES, TRN("Subtitle Position"),
       TRN("How far up the screen text subtitles sit.\n"
       "Raise them if your TV crops the bottom of the picture.")},
+    { SET_ASS_BURN,  SEC_SUBTITLES, TRN("Burn In ASS Subtitles"),
+      TRN("The server draws ASS/SSA subtitles into the video, fonts and signs too.\n"
+      "Good for anime. They take longer to start, as the video is re-encoded.")},
     // ---- Downloads
     { SET_DL_LOCATION, SEC_DOWNLOADS, TRN("Download Location"),
       TRN("Where new downloads are saved: this HDD, or an NTFS/FAT32 USB drive.\n"

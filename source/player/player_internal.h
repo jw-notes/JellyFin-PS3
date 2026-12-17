@@ -276,9 +276,13 @@ void track_pref_note_sub(const JFStream *s);   // NULL = "subtitles off"
 // Index into tracks->audio[]/subs[] matching the remembered preference, or
 // -1 if there is none yet or nothing in this title matches. The subtitle
 // match additionally requires a TEXT codec (jf_sub_is_text) -- a remembered
-// preference must never silently trigger the burn-in transcode path.
+// preference must never silently trigger the burn-in transcode path.  The one
+// exception is asked for: an ASS track with Burn In ASS Subtitles on.
 int  track_pref_find_audio(const JFTracks *tracks);
 int  track_pref_find_sub(const JFTracks *tracks);
+
+// Settings > Burn In ASS Subtitles, and this track is one it applies to.
+bool player_sub_wants_burn(const JFStream *s);
 
 // -------------------------------------------------------
 // core/player_seek.cpp — seek input machine + seek execution

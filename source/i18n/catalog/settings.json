@@ -140,5 +140,7 @@
   "Lower": {"ja": "低め", "pt-BR": "Mais baixo", "de": "Tiefer", "fr": "Plus bas", "es": "Más abajo"},
   "Raised": {"ja": "やや高め", "pt-BR": "Um pouco acima", "de": "Etwas höher", "fr": "Un peu plus haut", "es": "Un poco más arriba"},
   "Higher": {"ja": "高め", "pt-BR": "Mais alto", "de": "Höher", "fr": "Plus haut", "es": "Más arriba"},
-  "Highest": {"ja": "最も高く", "pt-BR": "O mais alto", "de": "Ganz oben", "fr": "Tout en haut", "es": "Lo más arriba"}
+  "Highest": {"ja": "最も高く", "pt-BR": "O mais alto", "de": "Ganz oben", "fr": "Tout en haut", "es": "Lo más arriba"},
+  "Burn In ASS Subtitles": {"ja": "ASS字幕を焼き込む", "pt-BR": "Gravar legendas ASS", "de": "ASS-Untertitel einbrennen", "fr": "Incruster les sous-titres ASS", "es": "Incrustar subtítulos ASS"},
+  "The server draws ASS/SSA subtitles into the video, fonts and signs too.\nGood for anime. They take longer to start, as the video is re-encoded.": {"ja": "ASS/SSA字幕をサーバーがフォントや看板の訳ごと映像に描き込みます。\nアニメ向けです。映像を再エンコードするため、表示まで時間がかかります。", "pt-BR": "O servidor grava as legendas ASS/SSA no vídeo, com fontes e letreiros.\nBom para anime. Demoram mais a aparecer, pois o vídeo é recodificado.", "de": "Der Server zeichnet ASS/SSA-Untertitel ins Bild, samt Schriften und Schildern.\nGut für Anime. Der Start dauert länger, da das Video neu kodiert wird.", "fr": "Le serveur incruste les sous-titres ASS/SSA, polices et panneaux compris.\nIdéal pour les animes. Plus lents à démarrer : la vidéo est réencodée.", "es": "El servidor incrusta los subtítulos ASS/SSA, con sus fuentes y carteles.\nIdeal para anime. Tardan más en empezar: el vídeo se recodifica."}
 }

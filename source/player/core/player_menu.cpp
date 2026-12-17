@@ -57,6 +57,10 @@ int track_pref_find_sub(const JFTracks *tracks) {
     return -1;
 }
 
+bool player_sub_wants_burn(const JFStream *s) {
+    return subtune_ass_burn() && jf_sub_is_ass(s->codec);
+}
+
 // ---- Chapters (R1) ----------------------------------------------------------
 // The list is fetched the first time it is asked for, on a worker (chapters.h),
 // so a slow server shows "Loading chapters..." and the film plays on.
@@ -345,6 +349,9 @@ HudAction player_handle_menu_action(PlayerState *ps, HudAction act) {
         } else if (ps->menu_kind == PLAYER_MENU_SUBS &&
                    sel >= 0 && sel <= ps->tracks.n_subs &&
                    sel - 1 != ps->cur_sub) {
+            // The old track is in the picture itself: only a reopen removes it.
+            const bool was_burned = !ps->local && ps->cur_sub >= 0 &&
+                                    !ps->sub_is_text && !ps->sub_is_pgs;
             ps->cur_sub = sel - 1;     // entry 0 = "Off" -> -1
             hud_set_cc_active(ps->cur_sub >= 0);
 
@@ -380,24 +387,30 @@ HudAction player_handle_menu_action(PlayerState *ps, HudAction act) {
             // A TEXT or PGS track is fetched and drawn here, so it needs no
             // reopen at all -- the video stream is untouched and carries on.
             // Only a track this app cannot decode itself (VOBSUB, or a
-            // fetch failure) changes the URL to ask for burn-in, and only
-            // that case is worth interrupting playback for.
+            // fetch failure), or an ASS one the user wants burned in, changes
+            // the URL to ask for burn-in.  That, and leaving a burned-in
+            // track, are the only cases worth interrupting playback for.
             ps->sub_is_text = false;
             ps->sub_is_pgs  = false;
+            subs_clear();              // or the old track's cues draw over a burned-in one
             if (ps->cur_sub >= 0) {
                 const JFStream *st = &ps->tracks.subs[ps->cur_sub];
                 ps->sub_is_text = jf_sub_is_text(st->codec);
-                if (ps->sub_is_text) {
+                if (player_sub_wants_burn(st)) {
+                    ps->sub_is_text = false;
+                    track_pref_note_sub(st);
+                    plog("subs: ASS, asking the server to burn in");
+                } else if (ps->sub_is_text) {
                     const char *msid = ps->source.id;
                     if (subs_load(ps->item->id, msid, st->index) > 0) {
                         ps->menu_kind = PLAYER_MENU_NONE;
                         track_pref_note_sub(st);
                         char b[112];
                         snprintf(b, sizeof(b),
-                                 "subs: drawing [%d] %.40s on-device, no reopen",
-                                 st->index, st->label);
+                                 "subs: drawing [%d] %.40s on-device, %s",
+                                 st->index, st->label, was_burned ? "reopen" : "no reopen");
                         plog(b);
-                        return act;            // nothing to re-negotiate
+                        return was_burned ? HUD_ACTION_SEEK : act;
                     }
                     // Could not fetch it: fall through to the burn-in path
                     // rather than silently showing nothing.
@@ -416,15 +429,14 @@ HudAction player_handle_menu_action(PlayerState *ps, HudAction act) {
                         // out whether the match was even right.
                         char b[112];
                         snprintf(b, sizeof(b),
-                                 "subs: drawing pgs [%d] %.40s on-device, no reopen",
-                                 st->index, st->label);
+                                 "subs: drawing pgs [%d] %.40s on-device, %s",
+                                 st->index, st->label, was_burned ? "reopen" : "no reopen");
                         plog(b);
-                        return act;
+                        return was_burned ? HUD_ACTION_SEEK : act;
                     }
                     plog("subs: pgs load failed, asking the server to burn in");
                 }
             } else {
-                subs_clear();
                 track_pref_note_sub(NULL);
             }
             act = HUD_ACTION_SEEK;     // 0-delta reopen applies the sub

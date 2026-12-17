@@ -9,9 +9,9 @@ extern const int i18n_n;
 extern const char *const i18n_keys[];
 extern const char *const *const i18n_text[LANG__COUNT];
 
-const int i18n_n = 751;
+const int i18n_n = 755;
 
-const char *const i18n_keys[751] = {
+const char *const i18n_keys[755] = {
     "  %s  %s free",
     "  (can't be decoded yet)",
     "%.1f MB",
@@ -63,6 +63,7 @@ const char *const i18n_keys[751] = {
     "A series opens in its own library, so {O} goes back to the right one.",
     "A write failed: check the drive on a PC (chkdsk), then plug it in again",
     "A/V sync",
+    "ASS subtitles can be burned in by the server, with fonts and signs.",
     "AUDIO",
     "About",
     "Account",
@@ -102,6 +103,7 @@ const char *const i18n_keys[751] = {
     "Browse cast",
     "Buffer",
     "Buffering",
+    "Burn In ASS Subtitles",
     "Button",
     "Button: {X} skips when the badge shows. Auto: skips by itself.\nWith a next episode, skipping goes straight to it.",
     "CONTAINER",
@@ -255,6 +257,7 @@ const char *const i18n_keys[751] = {
     "Fixed stray dots and dashes beside subtitles.",
     "Fixed subtitles flickering, hiding behind the picture or not showing.",
     "Fixed the menus freezing when leaving Settings.",
+    "Fixed the old subtitles staying on screen after changing track.",
     "Folders in mixed libraries open and list what is inside.",
     "Fonts and art",
     "Food",
@@ -645,6 +648,7 @@ const char *const i18n_keys[751] = {
     "The player could not start it.",
     "The secure connection could not start.",
     "The server PC's MAC address, so this PS3 can wake it ({X} to enter).\nOn the PC: ipconfig /all, then Physical Address. Jellyfin can't say.",
+    "The server draws ASS/SSA subtitles into the video, fonts and signs too.\nGood for anime. They take longer to start, as the video is re-encoded.",
     "The server has no stream for it right now.",
     "The server rejected this device's saved login, so the library could not be read.",
     "The server returned an unexpected error.",
@@ -765,7 +769,7 @@ const char *const i18n_keys[751] = {
     "\342\200\271  Back to Specials",
 };
 
-static const char *const i18n_text_ja[751] = {
+static const char *const i18n_text_ja[755] = {
     "  %s  %s \347\251\272\343\201\215",
     "  \357\274\210\343\201\276\343\201\240\343\203\207\343\202\263\343\203\274\343\203\211\343\201\247\343\201\215\343\201\276\343\201\233\343\202\223\357\274\211",
     "%.1f MB",
@@ -817,6 +821,7 @@ static const char *const i18n_text_ja[751] = {
     "\343\202\267\343\203\252\343\203\274\343\202\272\343\201\257\346\211\200\345\261\236\343\201\231\343\202\213\343\203\251\343\202\244\343\203\226\343\203\251\343\203\252\343\201\247\351\226\213\343\201\215\343\200\201{O}\343\201\247\346\255\243\343\201\227\343\201\204\345\240\264\346\211\200\343\201\253\346\210\273\343\202\212\343\201\276\343\201\231\343\200\202",
     "\346\233\270\343\201\215\350\276\274\343\201\277\343\201\253\345\244\261\346\225\227\343\201\227\343\201\276\343\201\227\343\201\237: PC\343\201\247\343\203\211\343\203\251\343\202\244\343\203\226\343\202\222\347\242\272\350\252\215\357\274\210chkdsk\357\274\211\343\201\227\343\201\246\343\201\213\343\202\211\343\200\201\343\202\202\343\201\206\344\270\200\345\272\246\346\216\245\347\266\232\343\201\227\343\201\246\343\201\217\343\201\240\343\201\225\343\201\204",
     "\351\237\263\345\243\260\343\201\250\346\230\240\345\203\217\343\201\256\345\220\214\346\234\237",
+    "ASS\345\255\227\345\271\225\343\202\222\343\202\265\343\203\274\343\203\220\343\203\274\343\201\247\343\203\225\343\202\251\343\203\263\343\203\210\343\202\204\347\234\213\346\235\277\343\201\256\350\250\263\343\201\224\343\201\250\347\204\274\343\201\215\350\276\274\343\202\201\343\202\213\343\202\210\343\201\206\343\201\253\343\201\252\343\202\212\343\201\276\343\201\227\343\201\237\343\200\202",
     "\351\237\263\345\243\260",
     "\343\201\223\343\201\256\343\202\242\343\203\227\343\203\252\343\201\253\343\201\244\343\201\204\343\201\246",
     "\343\202\242\343\202\253\343\202\246\343\203\263\343\203\210",
@@ -856,6 +861,7 @@ static const char *const i18n_text_ja[751] = {
     "\343\202\255\343\203\243\343\202\271\343\203\210\343\202\222\350\246\213\343\202\213",
     "\343\203\220\343\203\203\343\203\225\343\202\241\343\203\274",
     "\343\203\220\343\203\203\343\203\225\343\202\241\343\203\252\343\203\263\343\202\260\344\270\255",
+    "ASS\345\255\227\345\271\225\343\202\222\347\204\274\343\201\215\350\276\274\343\202\200",
     "\343\203\234\343\202\277\343\203\263",
     "\343\203\234\343\202\277\343\203\263\357\274\232\350\241\250\347\244\272\344\270\255\343\201\253{X}\343\201\247\343\202\271\343\202\255\343\203\203\343\203\227\343\201\227\343\201\276\343\201\231\343\200\202\350\207\252\345\213\225\357\274\232\350\207\252\345\213\225\343\201\247\343\202\271\343\202\255\343\203\203\343\203\227\343\201\227\343\201\276\343\201\231\343\200\202\n\346\254\241\343\201\256\343\202\250\343\203\224\343\202\275\343\203\274\343\203\211\343\201\214\343\201\202\343\202\214\343\201\260\343\200\201\343\201\231\343\201\220\343\201\253\343\201\235\343\201\241\343\202\211\343\201\270\347\247\273\343\202\212\343\201\276\343\201\231\343\200\202",
     "\343\202\263\343\203\263\343\203\206\343\203\212",
@@ -1009,6 +1015,7 @@ static const char *const i18n_text_ja[751] = {
     "\345\255\227\345\271\225\343\201\256\346\250\252\343\201\253\347\202\271\343\202\204\347\267\232\343\201\214\346\256\213\343\202\213\345\225\217\351\241\214\343\202\222\344\277\256\346\255\243\343\201\227\343\201\276\343\201\227\343\201\237\343\200\202",
     "\345\255\227\345\271\225\343\201\256\343\201\241\343\202\211\343\201\244\343\201\215\343\200\201\346\230\240\345\203\217\343\201\256\345\276\214\343\202\215\343\201\253\351\232\240\343\202\214\343\202\213\343\200\201\350\241\250\347\244\272\343\201\225\343\202\214\343\201\252\343\201\204\345\225\217\351\241\214\343\202\222\344\277\256\346\255\243\343\201\227\343\201\276\343\201\227\343\201\237\343\200\202",
     "\350\250\255\345\256\232\343\202\222\351\226\211\343\201\230\343\202\213\343\201\250\343\201\215\343\201\253\343\203\241\343\203\213\343\203\245\343\203\274\343\201\214\346\255\242\343\201\276\343\202\213\345\225\217\351\241\214\343\202\222\344\277\256\346\255\243\343\201\227\343\201\276\343\201\227\343\201\237\343\200\202",
+    "\345\255\227\345\271\225\343\201\256\345\210\207\343\202\212\346\233\277\343\201\210\345\276\214\343\201\253\345\211\215\343\201\256\345\255\227\345\271\225\343\201\214\347\224\273\351\235\242\343\201\253\346\256\213\343\202\213\345\225\217\351\241\214\343\202\222\344\277\256\346\255\243\343\201\227\343\201\276\343\201\227\343\201\237\343\200\202",
     "\346\267\267\345\234\250\343\203\251\343\202\244\343\203\226\343\203\251\343\203\252\343\201\256\343\203\225\343\202\251\343\203\253\343\203\200\343\203\274\343\201\214\351\226\213\343\201\215\343\200\201\344\270\255\350\272\253\343\202\222\350\241\250\347\244\272\343\201\227\343\201\276\343\201\231\343\200\202",
     "\343\203\225\343\202\251\343\203\263\343\203\210\343\201\250\343\202\242\343\203\274\343\203\210",
     "\346\226\231\347\220\206",
@@ -1399,6 +1406,7 @@ static const char *const i18n_text_ja[751] = {
     "\343\203\227\343\203\254\343\203\274\343\203\244\343\203\274\343\202\222\351\226\213\345\247\213\343\201\247\343\201\215\343\201\276\343\201\233\343\202\223\343\201\247\343\201\227\343\201\237\343\200\202",
     "\345\256\211\345\205\250\343\201\252\346\216\245\347\266\232\343\202\222\351\226\213\345\247\213\343\201\247\343\201\215\343\201\276\343\201\233\343\202\223\343\201\247\343\201\227\343\201\237\343\200\202",
     "\343\202\265\343\203\274\343\203\220\343\203\274PC\343\201\256MAC\343\202\242\343\203\211\343\203\254\343\202\271\343\200\202PS3\343\201\213\343\202\211\350\265\267\345\213\225\343\201\231\343\202\213\343\201\237\343\202\201\343\201\253\344\275\277\343\201\204\343\201\276\343\201\231\357\274\210{X}\343\201\247\345\205\245\345\212\233\357\274\211\343\200\202\nPC\343\201\247 ipconfig /all \343\201\256\343\200\214\347\211\251\347\220\206\343\202\242\343\203\211\343\203\254\343\202\271\343\200\215\343\202\222\347\242\272\350\252\215\343\200\202Jellyfin\343\201\247\343\201\257\345\210\206\343\201\213\343\202\212\343\201\276\343\201\233\343\202\223\343\200\202",
+    "ASS/SSA\345\255\227\345\271\225\343\202\222\343\202\265\343\203\274\343\203\220\343\203\274\343\201\214\343\203\225\343\202\251\343\203\263\343\203\210\343\202\204\347\234\213\346\235\277\343\201\256\350\250\263\343\201\224\343\201\250\346\230\240\345\203\217\343\201\253\346\217\217\343\201\215\350\276\274\343\201\277\343\201\276\343\201\231\343\200\202\n\343\202\242\343\203\213\343\203\241\345\220\221\343\201\221\343\201\247\343\201\231\343\200\202\346\230\240\345\203\217\343\202\222\345\206\215\343\202\250\343\203\263\343\202\263\343\203\274\343\203\211\343\201\231\343\202\213\343\201\237\343\202\201\343\200\201\350\241\250\347\244\272\343\201\276\343\201\247\346\231\202\351\226\223\343\201\214\343\201\213\343\201\213\343\202\212\343\201\276\343\201\231\343\200\202",
     "\343\202\265\343\203\274\343\203\220\343\203\274\343\201\253\343\201\257\347\217\276\345\234\250\343\201\223\343\201\256\343\203\201\343\203\243\343\203\263\343\203\215\343\203\253\343\201\256\343\202\271\343\203\210\343\203\252\343\203\274\343\203\240\343\201\214\343\201\202\343\202\212\343\201\276\343\201\233\343\202\223\343\200\202",
     "\343\202\265\343\203\274\343\203\220\343\203\274\343\201\214\343\201\223\343\201\256\347\253\257\346\234\253\343\201\253\344\277\235\345\255\230\343\201\225\343\202\214\343\201\237\343\203\255\343\202\260\343\202\244\343\203\263\343\202\222\346\213\222\345\220\246\343\201\227\343\201\237\343\201\237\343\202\201\343\200\201\343\203\251\343\202\244\343\203\226\343\203\251\343\203\252\343\202\222\350\252\255\343\201\277\350\276\274\343\202\201\343\201\276\343\201\233\343\202\223\343\201\247\343\201\227\343\201\237\343\200\202",
     "\343\202\265\343\203\274\343\203\220\343\203\274\343\201\214\344\272\210\346\234\237\343\201\227\343\201\252\343\201\204\343\202\250\343\203\251\343\203\274\343\202\222\350\277\224\343\201\227\343\201\276\343\201\227\343\201\237\343\200\202",
@@ -1519,7 +1527,7 @@ static const char *const i18n_text_ja[751] = {
     "\342\200\271  \343\202\271\343\203\232\343\202\267\343\203\243\343\203\253\343\201\253\346\210\273\343\202\213",
 };
 
-static const char *const i18n_text_pt_BR[751] = {
+static const char *const i18n_text_pt_BR[755] = {
     "  %s  %s livres",
     "  (ainda n\303\243o pode ser decodificado)",
     "%.1f MB",
@@ -1571,6 +1579,7 @@ static const char *const i18n_text_pt_BR[751] = {
     "Cada s\303\251rie abre na sua biblioteca, e {O} volta para a certa.",
     "Falha na grava\303\247\303\243o: verifique a unidade em um PC (chkdsk) e conecte-a novamente",
     "Sincronia A/V",
+    "Legendas ASS podem ser gravadas pelo servidor, com fontes e letreiros.",
     "\303\201UDIO",
     "Sobre",
     "Conta",
@@ -1610,6 +1619,7 @@ static const char *const i18n_text_pt_BR[751] = {
     "Ver elenco",
     "Buffer",
     "Carregando",
+    "Gravar legendas ASS",
     "Bot\303\243o",
     "Bot\303\243o: {X} pula quando o aviso aparece. Autom\303\241tico: pula sozinho.\nSe houver pr\303\263ximo epis\303\263dio, vai direto para ele.",
     "CONT\303\212INER",
@@ -1763,6 +1773,7 @@ static const char *const i18n_text_pt_BR[751] = {
     "Corrigidos pontos e tra\303\247os soltos ao lado das legendas.",
     "Corrigidas legendas que piscavam, ficavam atr\303\241s da imagem ou sumiam.",
     "Corrigido o travamento dos menus ao sair das Configura\303\247\303\265es.",
+    "Corrigidas as legendas antigas que ficavam na tela ao trocar de faixa.",
     "Pastas em bibliotecas mistas abrem e mostram o conte\303\272do.",
     "Fontes e arte",
     "Culin\303\241ria",
@@ -2153,6 +2164,7 @@ static const char *const i18n_text_pt_BR[751] = {
     "O player n\303\243o conseguiu iniciar.",
     "A conex\303\243o segura n\303\243o p\303\264de ser iniciada.",
     "O endere\303\247o MAC do PC servidor, para o PS3 poder lig\303\241-lo ({X} para digitar).\nNo PC: ipconfig /all, Endere\303\247o F\303\255sico. O Jellyfin n\303\243o informa.",
+    "O servidor grava as legendas ASS/SSA no v\303\255deo, com fontes e letreiros.\nBom para anime. Demoram mais a aparecer, pois o v\303\255deo \303\251 recodificado.",
     "O servidor n\303\243o tem transmiss\303\243o para ele agora.",
     "O servidor recusou o login salvo neste dispositivo, ent\303\243o a biblioteca n\303\243o p\303\264de ser lida.",
     "O servidor retornou um erro inesperado.",
@@ -2273,7 +2285,7 @@ static const char *const i18n_text_pt_BR[751] = {
     "\342\200\271  Voltar aos especiais",
 };
 
-static const char *const i18n_text_de[751] = {
+static const char *const i18n_text_de[755] = {
     "  %s  %s frei",
     "  (kann noch nicht decodiert werden)",
     "%.1f MB",
@@ -2325,6 +2337,7 @@ static const char *const i18n_text_de[751] = {
     "Serien \303\266ffnen in ihrer eigenen Mediathek, {O} f\303\274hrt zur richtigen zur\303\274ck.",
     "Schreiben fehlgeschlagen: Laufwerk am PC pr\303\274fen (chkdsk), dann wieder anschlie\303\237en",
     "A/V-Sync",
+    "ASS-Untertitel kann der Server samt Schriften und Schildern einbrennen.",
     "AUDIO",
     "\303\234ber",
     "Konto",
@@ -2364,6 +2377,7 @@ static const char *const i18n_text_de[751] = {
     "Besetzung ansehen",
     "Puffer",
     "Puffern",
+    "ASS-Untertitel einbrennen",
     "Taste",
     "Taste: {X} \303\274berspringt, wenn der Hinweis erscheint. Automatisch: von selbst.\nGibt es eine n\303\244chste Folge, geht es direkt dorthin.",
     "CONTAINER",
@@ -2517,6 +2531,7 @@ static const char *const i18n_text_de[751] = {
     "Verirrte Punkte und Striche neben Untertiteln behoben.",
     "Flackernde, verdeckte oder fehlende Untertitel behoben.",
     "Behoben: Men\303\274s froren beim Verlassen der Einstellungen ein.",
+    "Alte Untertitel bleiben nach einem Spurwechsel nicht mehr stehen.",
     "Ordner in gemischten Mediatheken \303\266ffnen sich und zeigen ihren Inhalt.",
     "Schriften und Grafik",
     "Essen",
@@ -2907,6 +2922,7 @@ static const char *const i18n_text_de[751] = {
     "Der Player konnte nicht gestartet werden.",
     "Die sichere Verbindung konnte nicht aufgebaut werden.",
     "MAC-Adresse des Server-PCs, damit die PS3 ihn wecken kann ({X}: eingeben).\nAm PC: ipconfig /all, Physische Adresse. Jellyfin nennt sie nicht.",
+    "Der Server zeichnet ASS/SSA-Untertitel ins Bild, samt Schriften und Schildern.\nGut f\303\274r Anime. Der Start dauert l\303\244nger, da das Video neu kodiert wird.",
     "Der Server hat daf\303\274r gerade keinen Stream.",
     "Der Server hat die gespeicherte Anmeldung dieses Ger\303\244ts abgelehnt, daher konnte die Mediathek nicht gelesen werden.",
     "Der Server hat einen unerwarteten Fehler gemeldet.",
@@ -3027,7 +3043,7 @@ static const char *const i18n_text_de[751] = {
     "\342\200\271  Zur\303\274ck zu Specials",
 };
 
-static const char *const i18n_text_fr[751] = {
+static const char *const i18n_text_fr[755] = {
     "  %s  %s libres",
     "  (ne peut pas encore \303\252tre d\303\251cod\303\251)",
     "%.1f Mo",
@@ -3079,6 +3095,7 @@ static const char *const i18n_text_fr[751] = {
     "Une s\303\251rie s\342\200\231ouvre dans sa biblioth\303\250que, et {O} ram\303\250ne \303\240 la bonne.",
     "\303\211chec d'\303\251criture : v\303\251rifiez le disque sur un PC (chkdsk), puis rebranchez-le",
     "Synchro A/V",
+    "Le serveur peut incruster les sous-titres ASS, polices et panneaux compris.",
     "AUDIO",
     "\303\200 propos",
     "Compte",
@@ -3118,6 +3135,7 @@ static const char *const i18n_text_fr[751] = {
     "Parcourir la distribution",
     "Tampon",
     "Mise en m\303\251moire",
+    "Incruster les sous-titres ASS",
     "Bouton",
     "Bouton : {X} passe quand l'indication s'affiche. Auto : tout seul.\nS'il y a un \303\251pisode suivant, il d\303\251marre aussit\303\264t.",
     "CONTENEUR",
@@ -3271,6 +3289,7 @@ static const char *const i18n_text_fr[751] = {
     "Correction de points et tirets parasites \303\240 c\303\264t\303\251 des sous-titres.",
     "Correction des sous-titres qui clignotaient, passaient sous l\342\200\231image ou manquaient.",
     "Corrig\303\251 : les menus se figeaient en quittant les r\303\251glages.",
+    "Les anciens sous-titres ne restent plus \303\240 l'\303\251cran apr\303\250s un changement de piste.",
     "Les dossiers des biblioth\303\250ques mixtes s\342\200\231ouvrent et montrent leur contenu.",
     "Polices et illustrations",
     "Cuisine",
@@ -3661,6 +3680,7 @@ static const char *const i18n_text_fr[751] = {
     "Le lecteur n'a pas pu le d\303\251marrer.",
     "La connexion s\303\251curis\303\251e n'a pas pu d\303\251marrer.",
     "L'adresse MAC du PC serveur, pour que la PS3 le r\303\251veille ({X} : saisir).\nSur le PC : ipconfig /all, Adresse physique. Jellyfin ne la fournit pas.",
+    "Le serveur incruste les sous-titres ASS/SSA, polices et panneaux compris.\nId\303\251al pour les animes. Plus lents \303\240 d\303\251marrer : la vid\303\251o est r\303\251encod\303\251e.",
     "Le serveur n'a pas de flux pour elle en ce moment.",
     "Le serveur a rejet\303\251 la connexion enregistr\303\251e de cet appareil, la biblioth\303\250que n'a donc pas pu \303\252tre lue.",
     "Le serveur a renvoy\303\251 une erreur inattendue.",
@@ -3781,7 +3801,7 @@ static const char *const i18n_text_fr[751] = {
     "\342\200\271  Retour aux sp\303\251ciaux",
 };
 
-static const char *const i18n_text_es[751] = {
+static const char *const i18n_text_es[755] = {
     "  %s  %s libres",
     "  (a\303\272n no se puede decodificar)",
     "%.1f MB",
@@ -3833,6 +3853,7 @@ static const char *const i18n_text_es[751] = {
     "Cada serie se abre en su biblioteca, y {O} vuelve a la correcta.",
     "Fall\303\263 una escritura: revisa la unidad en un PC (chkdsk) y vuelve a conectarla",
     "Sincron\303\255a A/V",
+    "El servidor puede incrustar los subt\303\255tulos ASS, con fuentes y carteles.",
     "AUDIO",
     "Acerca de",
     "Cuenta",
@@ -3872,6 +3893,7 @@ static const char *const i18n_text_es[751] = {
     "Ver reparto",
     "B\303\272fer",
     "Cargando",
+    "Incrustar subt\303\255tulos ASS",
     "Bot\303\263n",
     "Bot\303\263n: {X} salta cuando aparece el aviso. Autom\303\241tico: salta solo.\nSi hay un episodio siguiente, va directo a \303\251l.",
     "CONTENEDOR",
@@ -4025,6 +4047,7 @@ static const char *const i18n_text_es[751] = {
     "Corregidos puntos y rayas sueltos junto a los subt\303\255tulos.",
     "Corregidos subt\303\255tulos que parpadeaban, quedaban tras la imagen o no sal\303\255an.",
     "Corregido: los men\303\272s se congelaban al salir de Ajustes.",
+    "Corregidos los subt\303\255tulos anteriores que segu\303\255an en pantalla al cambiar de pista.",
     "Las carpetas de bibliotecas mixtas se abren y muestran su contenido.",
     "Fuentes e ilustraciones",
     "Cocina",
@@ -4415,6 +4438,7 @@ static const char *const i18n_text_es[751] = {
     "El reproductor no pudo iniciarlo.",
     "No se pudo iniciar la conexi\303\263n segura.",
     "La MAC del PC servidor, para que la PS3 lo despierte ({X}: introducir).\nEn el PC: ipconfig /all, Direcci\303\263n f\303\255sica. Jellyfin no la indica.",
+    "El servidor incrusta los subt\303\255tulos ASS/SSA, con sus fuentes y carteles.\nIdeal para anime. Tardan m\303\241s en empezar: el v\303\255deo se recodifica.",
     "El servidor no tiene transmisi\303\263n para \303\251l ahora mismo.",
     "El servidor rechaz\303\263 el inicio de sesi\303\263n guardado en este dispositivo, as\303\255 que no se pudo leer la biblioteca.",
     "El servidor devolvi\303\263 un error inesperado.",

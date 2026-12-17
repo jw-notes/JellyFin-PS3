@@ -109,6 +109,7 @@ static void v_subfont(char *b, int c, bool *l)  { val_text(b, c, l, subfont_labe
 static void v_subcolor(char *b, int c, bool *l) { val_text(b, c, l, tr(subcolor_label()), subcolor_get() != 0); }
 static void v_subsize(char *b, int c, bool *l)  { val_text(b, c, l, tr(subtune_size_label()), subtune_size() != SUBSIZE_DEFAULT); }
 static void v_subpos(char *b, int c, bool *l)   { val_text(b, c, l, tr(subtune_pos_label()), subtune_pos() != SUBPOS_DEFAULT); }
+static void v_assburn(char *b, int c, bool *l)  { val_onoff(b, c, l, subtune_ass_burn()); }
 // Always lit: the accent IS what the row changes, so its colour previews it.
 static void v_theme(char *b, int c, bool *l)    { val_text(b, c, l, theme_current_name(), true); }
 static void v_wave(char *b, int c, bool *l)     { val_text(b, c, l, tr(wave_audio_level_label()), wave_audio_level() != 0); }
@@ -261,6 +262,7 @@ static void s_subfont(int d)   { subfont_step(d); }
 static void s_subcolor(int d)  { subcolor_step(d); }
 static void s_subsize(int d)   { subtune_size_step(d); }
 static void s_subpos(int d)    { subtune_pos_step(d); }
+static void t_assburn(int)     { subtune_ass_burn_toggle(); }
 static void s_theme(int d)     { theme_step(d); }
 static void s_wave(int d)      { wave_audio_step(d); }
 static void s_language(int d)  { i18n_step_pref(d); }
@@ -289,6 +291,7 @@ static const UiRow k_ui[] = {
     VALUE (SET_SUB_COLOUR,  ICON_TV,          v_subcolor,  s_subcolor),
     VALUE (SET_SUB_SIZE,    ICON_TV,          v_subsize,   s_subsize),
     VALUE (SET_SUB_POS,     ICON_TV,          v_subpos,    s_subpos),
+    TOGGLE(SET_ASS_BURN,    ICON_TV,          v_assburn,   t_assburn),
     VALUE (SET_LANGUAGE,    ICON_TV,          v_language,  s_language),
     VALUE (SET_LAYOUT,      ICON_DESKTOP,     v_layout,    s_layout),
     VALUE (SET_THEME,       ICON_PHOTO,       v_theme,     s_theme),
